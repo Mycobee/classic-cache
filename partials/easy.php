@@ -34,23 +34,6 @@ if ( ! $is_nginx && $cache_enabled && ! $wp_cache_mod_rewrite ) {
 }
 // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 echo '<div class="submit"><input class="button-primary" type="submit" ' . SUBMITDISABLED . ' value="' . esc_html__( 'Update Status', 'wp-super-cache' ) . '" />';
-if ( wpsc_is_boost_current() ) {
-	$config       = wpsc_get_boost_migration_config();
-	$button_url   = $config['is_installed'] ? $config['activate_url'] : $config['install_url'];
-	$button_class = $config['is_installed'] ? 'wpsc-activate-boost-button' : 'wpsc-install-boost-button';
-	$button_label = esc_html__( 'Try Jetpack Boost', 'wp-super-cache' );
-	if ( wpsc_is_boost_active() && wpsc_is_boost_installed() ) {
-		$button_url   = esc_url( admin_url( 'admin.php?page=jetpack-boost' ) );
-		$button_class = '';
-		$button_label = esc_html__( 'Jetpack Boost Dashboard', 'wp-super-cache' );
-	}
-	echo "<a style='margin-left: 12px;' data-source='try_button' class='button button-secondary " . esc_attr( $button_class ) . " wpsc-boost-migration-button' href='" . esc_url( $button_url ) . "'>";
-	echo '<div class="spinner" style="display:none;"></div>';
-	echo '<label>';
-	echo esc_html( $button_label );
-	echo '</label>';
-	echo '</a>';
-}
 
 echo '</div></form>';
 echo '</div>';
@@ -157,28 +140,6 @@ if ( is_multisite() && wpsupercache_site_admin() ) {
 <p><?php esc_html_e( 'Caching is only one part of making a website faster. Here are some other plugins that will help:', 'wp-super-cache' ); ?></p>
 
 <ul style="list-style: square; margin-left: 2em;">
-	<li>
-		<?php
-			echo \wp_kses(
-				\sprintf(
-					/* translators: %s: Link URL for Jetpack Boost. */
-					__( '<a href="%s">Jetpack Boost</a> helps speed up your website by generating critical CSS, defering Javascript and much more.', 'wp-super-cache' ),
-					$wpsc_promo_links['boost']
-				),
-				'a'
-			);
-			?>
-	</li>
-
-	<li>
-		<?php
-		printf(
-			/* translators: %s: HTML Link to Jetpack website. */
-			esc_html__( '%s provides everything you need to build a successful WordPress website including an image/photo CDN (free) and a video hosting service (paid).', 'wp-super-cache' ),
-			'<a href="' . esc_url( $wpsc_promo_links['jetpack'] ) . '">Jetpack</a>'
-		);
-		?>
-	</li>
 
 <?php // translators: this is a html link to the GTMetrix website. ?>
 <li><?php printf( esc_html__( 'See how your site performs by doing a %s analysis of it.', 'wp-super-cache' ), '<a href="https://gtmetrix.com/">GTMetrix</a>' ); ?></li>
@@ -186,6 +147,6 @@ if ( is_multisite() && wpsupercache_site_admin() ) {
 <li><?php printf( esc_html__( 'Advanced users only: Install an object cache like %s.', 'wp-super-cache' ), '<a href="https://wordpress.org/plugins/memcached/">Memcached</a>' ); ?></li>
 <li><?php printf( __( '<a href="%s">WP Crontrol</a> is a useful plugin to use when trying to debug garbage collection and preload problems.', 'wp-super-cache' ), 'https://wordpress.org/plugins/wp-crontrol/' ); ?></li>
 </ul>
-<p><?php esc_html_e( "* The links above (apart from Jetpack and Jetpack Boost) go to websites outside the author's control. Caution is advised when testing any new software.", 'wp-super-cache' ); ?></p>
+<p><?php esc_html_e( "* The links above go to websites outside the author's control. Caution is advised when testing any new software.", 'wp-super-cache' ); ?></p>
 </div>
 </div>

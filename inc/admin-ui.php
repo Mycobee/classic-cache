@@ -42,40 +42,6 @@ function wp_cache_network_pages() {
 }
 add_action( 'network_admin_menu', 'wp_cache_network_pages' );
 
-/**
- * Load JavaScript on admin pages.
- */
-function wp_super_cache_admin_enqueue_scripts( $hook ) {
-	if ( 'settings_page_wpsupercache' !== $hook ) {
-		return;
-	}
-
-	wp_enqueue_script(
-		'wp-super-cache-admin',
-		trailingslashit( plugin_dir_url( dirname( __DIR__ ) . '/wp-cache.php' ) ) . 'js/admin.js',
-		array( 'jquery' ),
-		WPSC_VERSION_ID,
-		false
-	);
-
-	wp_localize_script(
-		'wp-super-cache-admin',
-		'wpscAdmin',
-		array(
-			'boostNoticeDismissNonce' => wp_create_nonce( 'wpsc_dismiss_boost_notice' ),
-			'boostDismissNonce'       => wp_create_nonce( 'wpsc_dismiss_boost_banner' ),
-			'boostInstallNonce'       => wp_create_nonce( 'updates' ),
-			'boostActivateNonce'      => wp_create_nonce( 'activate-boost' ),
-		)
-	);
-}
-add_action( 'admin_enqueue_scripts', 'wp_super_cache_admin_enqueue_scripts' );
-
-/**
- * Use the standard WordPress plugin installation ajax handler.
- */
-add_action( 'wp_ajax_wpsc_install_plugin', 'wp_ajax_install_plugin' );
-
 function wp_cache_manager_error_checks() {
 	global $wp_cache_debug, $wp_cache_cron_check, $cache_enabled, $super_cache_enabled, $wp_cache_config_file, $wp_cache_mobile_browsers, $wp_cache_mobile_prefixes, $wp_cache_mobile_browsers, $wp_cache_mobile_enabled, $wp_cache_mod_rewrite;
 	global $dismiss_htaccess_warning, $dismiss_readable_warning, $dismiss_gc_warning, $wp_cache_shutdown_gc, $is_nginx;
@@ -747,90 +713,9 @@ table.wpsc-settings-table {
 	}
 
 	?>
-	<style>
-		.wpsc-boost-banner {
-			margin: 2px 1.25rem 1.25rem 0;
-			box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.03);
-			border: 1px solid #d5d5d5;
-			position: relative;
-		}
-
-		.wpsc-boost-banner-inner {
-			display: flex;
-			grid-template-columns: minmax(auto, 750px) 500px;
-			justify-content: space-between;
-			min-height: 300px;
-			background: #fff;
-			overflow: hidden;
-		}
-
-		.wpsc-boost-banner-content {
-			display: inline-flex;
-			flex-direction: column;
-			padding: 2.5rem;
-			text-align: left;
-		}
-
-		.wpsc-boost-banner-image-container {
-			position: relative;
-			background-image: url( <?php echo esc_url( plugin_dir_url( dirname( __DIR__ ) . '/wp-cache.php' ) . '/assets/jetpack-colors.svg' ); ?> );
-			background-size: cover;
-			min-width: 40%;
-			max-width: 40%;
-			overflow: hidden;
-			text-align: right;
-		}
-
-		.wpsc-boost-banner-image-container img {
-			position: relative;
-			top: 50%;
-			transform: translateY(-50%);
-		}
-
-		.wpsc-boost-banner h3 {
-			font-size: 24px;
-			line-height: 32px;
-		}
-
-		.wpsc-boost-banner p {
-			font-size: 14px;
-			line-height: 24px;
-			margin: 0 0 1.9rem;
-		}
-
-		.wpsc-boost-banner .wpsc-boost-dismiss {
-			position: absolute;
-			top: 10px;
-			right: 10px;
-			color: black;
-			cursor:pointer;
-		}
-
-		.wpsc-boost-banner .button-primary {
-			background: black;
-			border-color: black;
-			color: #fff;
-			width: fit-content;
-			padding: 0.4rem 1rem;
-			font-size: 16px;
-			line-height: 23px;
-		}
-
-		.wpsc-boost-banner .button-primary:hover {
-			background-color: #333;
-		}
-
-		.wpsc-boost-banner .button-primary:visited {
-			background-color: black;
-			border-color: black;
-		}
-	</style>
-
 	<table class="wpsc-settings-table"><td valign="top">
 
 	<?php
-	wpsc_jetpack_boost_install_banner();
-
 	switch ( $curr_tab ) {
 		case 'cdn':
 			scossdl_off_options();

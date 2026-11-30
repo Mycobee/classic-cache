@@ -14,11 +14,6 @@
 		"automattic/jetpack-codesniffer": "^4.0",
 		"sirbrillig/phpcs-changed": "^2.11"
 	},
-	"autoload": {
-		"classmap": [
-			"src/"
-		]
-	},
 	"scripts": {
 		"phpcs": [
 			"./tools/phpcs-wrapper.sh --standard=.phpcs.xml.dist ."
