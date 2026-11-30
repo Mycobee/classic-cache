@@ -83,7 +83,6 @@ function wpsupercache_deactivate() {
 	wp_clear_scheduled_hook( 'wp_cache_gc_watcher' );
 	wp_cache_replace_line('^ *\$cache_enabled', '$cache_enabled = false;', $wp_cache_config_file);
 	wp_cache_disable_plugin( false ); // don't delete configuration file
-	delete_user_option( get_current_user_id(), 'wpsc_dismissed_boost_banner' );
 }
 
 function wpsupercache_activate() {
@@ -528,9 +527,6 @@ function wpsc_check_advanced_cache() {
 		switch ( $cache_type ) {
 			case 'WPSC':
 				return true;
-			case 'BOOST':
-				$other_advanced_cache = 'BOOST';
-				break;
 			default:
 				$other_advanced_cache = true;
 				break;
@@ -540,9 +536,7 @@ function wpsc_check_advanced_cache() {
 	}
 
 	if ( false == $ret ) {
-		if ( $other_advanced_cache === 'BOOST' ) {
-			wpsc_deactivate_boost_cache_notice();
-		} elseif ( $other_advanced_cache ) {
+		if ( $other_advanced_cache ) {
 			echo '<div style="width: 50%" class="notice notice-error"><h2>' . __( 'Warning! You may not be allowed to use this plugin on your site.', 'wp-super-cache' ) . "</h2>";
 			echo '<p>' .
 				sprintf(

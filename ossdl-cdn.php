@@ -297,37 +297,6 @@ function scossdl_off_options() {
 	$example_cdn_uri  = esc_url( $example_cdn_uri );
 	?>
 		<div class="wpsc-card">
-		<h3><?php _e( 'Jetpack CDN' ); ?></h3>
-		<p><?php printf(
-			__( 'The free %1$sJetpack plugin%2$s has a %3$sSite Accelerator%2$s feature that is easier to use than the CDN functionality in this plugin. However files will be cached "forever" and will not update if you update the local file. Files will need to be renamed to refresh them. The %3$sJetpack documentation%2$s explains more about this.', 'wp-super-cache' ),
-			'<a href="https://jetpack.com/">',
-			'</a>',
-			'<a href="https://jetpack.com/support/site-accelerator/">'
-		); ?></p>
-	<?php
-	if ( class_exists( 'Jetpack' ) ) {
-		if ( Jetpack::is_module_active( 'photon' ) ) {
-			?><p><strong><?php printf(
-				__( 'You already have Jetpack installed and %1$sSite Accelerator%2$s enabled on this blog. The CDN here is disabled to avoid conflicts with Jetpack.', 'wp-super-cache' ),
-				'<a href="https://jetpack.com/support/site-accelerator/">',
-				'</a>'
-			); ?></strong></p><?php
-		} else {
-			?><p><?php printf(
-				__( 'You already have Jetpack installed but %1$sSite Accelerator%2$s is disabled on this blog. Enable it on the %3$sJetpack settings page%2$s.', 'wp-super-cache' ),
-				'<a href="https://jetpack.com/support/site-accelerator/">',
-				'</a>',
-				'<a href="' . admin_url( 'admin.php?page=jetpack#/settings' ) . '">'
-			); ?></p><?php
-		}
-	} else {
-			?><p><strong><?php printf(
-				__( '%1$sJetpack%2$s was not found on your site but %3$syou can install it%2$s. The Site Accelerator feature is free to use on any WordPress site and offers the same benefit as other CDN services. You should give it a try!', 'wp-super-cache' ),
-				'<a href="https://jetpack.com/">',
-				'</a>',
-				'<a href="' . admin_url( 'plugin-install.php?s=jetpack&tab=search&type=term' ) . '">'
-			); ?></strong></p><?php
-	}
 	if ( class_exists( 'Jetpack' ) && Jetpack::is_module_active( 'photon' ) ) {
 		echo '</div>'; // close wpsc-card
 		return;
