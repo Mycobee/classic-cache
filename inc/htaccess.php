@@ -54,11 +54,9 @@ function update_cached_mobile_ua_list( $mobile_browsers, $mobile_prefixes = 0, $
 function wpsc_update_htaccess() {
 	extract( wpsc_get_htaccess_info() ); // $document_root, $apache_root, $home_path, $home_root, $home_root_lc, $inst_root, $wprules, $scrules, $condition_rules, $rules, $gziprules
 	// @phan-suppress-next-line PhanTypeSuspiciousStringExpression -- $home_path is set via extract()
-	$cms_marker = wpsc_get_cms_htaccess_marker( $home_path . '.htaccess' );
+	wpsc_remove_marker( $home_path.'.htaccess', 'ClassicPress' ); // remove original WP rules so SuperCache rules go on top
 	// @phan-suppress-next-line PhanTypeSuspiciousStringExpression -- $home_path is set via extract()
-	wpsc_remove_marker( $home_path.'.htaccess', $cms_marker ); // remove original WP rules so SuperCache rules go on top
-	// @phan-suppress-next-line PhanTypeSuspiciousStringExpression -- $home_path is set via extract()
-	if( insert_with_markers( $home_path.'.htaccess', 'WPSuperCache', explode( "\n", $rules ) ) && insert_with_markers( $home_path.'.htaccess', $cms_marker, explode( "\n", $wprules ) ) ) {
+	if( insert_with_markers( $home_path.'.htaccess', 'WPSuperCache', explode( "\n", $rules ) ) && insert_with_markers( $home_path.'.htaccess', 'ClassicPress', explode( "\n", $wprules ) ) ) {
 		return true;
 	} else {
 		return false;
@@ -160,7 +158,7 @@ function wpsc_get_htaccess_info() {
 	// be spelled the way those directories are. See #1081.
 	$home_root_lc = str_replace( '//', '/', wpsc_normalize_uri_case( $home_root ) );
 	$inst_root = str_replace( '//', '/', '/' . trailingslashit( str_replace( $content_dir_root, '', str_replace( '\\', '/', WP_CONTENT_DIR ) ) ) );
-	$wprules = implode( "\n", extract_from_markers( $home_path.'.htaccess', wpsc_get_cms_htaccess_marker( $home_path . '.htaccess' ) ) );
+	$wprules = implode( "\n", extract_from_markers( $home_path.'.htaccess', 'ClassicPress' ) );
 	$wprules = str_replace( "RewriteEngine On\n", '', $wprules );
 	$wprules = str_replace( "RewriteBase $home_root\n", '', $wprules );
 	$scrules = implode( "\n", extract_from_markers( $home_path.'.htaccess', 'WPSuperCache' ) );
@@ -372,10 +370,9 @@ function update_mod_rewrite_rules( $add_rules = true ) {
 	if ( $existing_gzip_rules != $generated_rules[ 'gziprules' ] ) {
 		insert_with_markers( $cache_path . '.htaccess', 'supercache', explode( "\n", $generated_rules[ 'gziprules' ] ) );
 	}
-	$cms_marker = wpsc_get_cms_htaccess_marker( $home_path . '.htaccess' );
-	$wprules    = extract_from_markers( $home_path . '.htaccess', $cms_marker );
-	wpsc_remove_marker( $home_path . '.htaccess', $cms_marker ); // remove original WP rules so SuperCache rules go on top
-	if ( insert_with_markers( $home_path . '.htaccess', 'WPSuperCache', explode( "\n", $rules ) ) && insert_with_markers( $home_path . '.htaccess', $cms_marker, $wprules ) ) {
+	$wprules = extract_from_markers( $home_path . '.htaccess', 'ClassicPress' );
+	wpsc_remove_marker( $home_path . '.htaccess', 'ClassicPress' ); // remove original WP rules so SuperCache rules go on top
+	if ( insert_with_markers( $home_path . '.htaccess', 'WPSuperCache', explode( "\n", $rules ) ) && insert_with_markers( $home_path . '.htaccess', 'ClassicPress', $wprules ) ) {
 		$new_page = wp_remote_get( $url, array( 'timeout' => 60, 'blocking' => true ) );
 		$restore_backup = false;
 		if ( is_wp_error( $new_page ) ) {
@@ -412,34 +409,4 @@ function update_mod_rewrite_rules( $add_rules = true ) {
 	}
 
 	return true;
-}
-
-/**
- * Get the marker name of the CMS rewrite rules in an .htaccess file.
- *
- * ClassicPress fork: ClassicPress writes its rules between "# BEGIN ClassicPress"
- * markers. WordPress, and older ClassicPress sites, use "# BEGIN WordPress".
- *
- * @param string $filename Path to the .htaccess file.
- * @return string 'ClassicPress' or 'WordPress'.
- */
-function wpsc_get_cms_htaccess_marker( $filename ) {
-	$contents = '';
-	if ( file_exists( $filename ) ) {
-		$contents = (string) file_get_contents( $filename ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-	}
-
-	if ( str_contains( $contents, '# BEGIN ClassicPress' ) ) {
-		return 'ClassicPress';
-	}
-
-	if ( str_contains( $contents, '# BEGIN WordPress' ) ) {
-		return 'WordPress';
-	}
-
-	if ( function_exists( 'classicpress_version' ) ) {
-		return 'ClassicPress';
-	}
-
-	return 'WordPress';
 }
