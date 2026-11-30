@@ -3,7 +3,7 @@
  * The Supercache rewrite rules must go above the CMS rewrite rules.
  *
  * Added by the ClassicPress fork: ClassicPress writes its rules between
- * "# BEGIN ClassicPress" markers, not "# BEGIN WordPress".
+ * "# BEGIN ClassicPress" markers. The fork supports only that marker.
  *
  * @package automattic/wp-super-cache
  */
@@ -41,37 +41,19 @@ class HtaccessCmsMarkerTest extends WP_UnitTestCase {
 		parent::tear_down();
 	}
 
-	/**
-	 * The CMS markers that the rules must stay below.
-	 *
-	 * @return array[]
-	 */
-	public function marker_provider() {
-		return array(
-			'ClassicPress' => array( 'ClassicPress', 'WordPress' ),
-			'WordPress'    => array( 'WordPress', 'ClassicPress' ),
-		);
-	}
-
-	/**
-	 * @dataProvider marker_provider
-	 *
-	 * @param string $marker       The marker the CMS block uses.
-	 * @param string $other_marker The marker that must not appear.
-	 */
-	public function test_supercache_rules_go_above_cms_rules( $marker, $other_marker ) {
+	public function test_supercache_rules_go_above_classicpress_rules() {
 		$cms_rules = "RewriteEngine On\nRewriteRule . /index.php [L]";
-		insert_with_markers( $this->dir . '.htaccess', $marker, explode( "\n", $cms_rules ) );
+		insert_with_markers( $this->dir . '.htaccess', 'ClassicPress', explode( "\n", $cms_rules ) );
 
 		$this->assertTrue( wpsc_update_htaccess() );
 
 		$htaccess = file_get_contents( $this->dir . '.htaccess' );
 		$this->assertSame( 1, substr_count( $htaccess, '# BEGIN WPSuperCache' ) );
-		$this->assertSame( 1, substr_count( $htaccess, "# BEGIN $marker" ) );
-		$this->assertStringNotContainsString( "# BEGIN $other_marker", $htaccess );
+		$this->assertSame( 1, substr_count( $htaccess, '# BEGIN ClassicPress' ) );
+		$this->assertStringNotContainsString( '# BEGIN WordPress', $htaccess );
 		$this->assertStringContainsString( 'RewriteRule . /index.php [L]', $htaccess );
 		$this->assertLessThan(
-			strpos( $htaccess, "# BEGIN $marker" ),
+			strpos( $htaccess, '# BEGIN ClassicPress' ),
 			strpos( $htaccess, '# BEGIN WPSuperCache' ),
 			'The Supercache rules must come before the CMS rules.'
 		);
