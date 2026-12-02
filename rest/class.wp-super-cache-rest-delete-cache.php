@@ -27,7 +27,7 @@ class WP_Super_Cache_Rest_Delete_Cache extends WP_REST_Controller {
 			// refuse than to rely on that.
 			$url = wpsc_sanitize_cache_path( $params['url'] );
 			if ( '' === $url ) {
-				return new WP_Error( 'invalid_url', __( 'Not a path this cache can delete.', 'wp-super-cache' ), array( 'status' => 400 ) );
+				return new WP_Error( 'invalid_url', __( 'Not a path this cache can delete.', 'classic-cache' ), array( 'status' => 400 ) );
 			}
 
 			// The caller sends whatever spelling it has, but the directory on disk

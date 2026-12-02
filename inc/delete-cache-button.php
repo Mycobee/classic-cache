@@ -22,8 +22,8 @@ function wpsc_admin_bar_render( $wp_admin_bar ) {
 		$wp_admin_bar->add_menu( array(
 					'parent' => '',
 					'id' => 'delete-cache',
-					'title' => __( 'Delete Cache', 'wp-super-cache' ),
-					'meta' => array( 'title' => __( 'Delete cache of the current page', 'wp-super-cache' ) ),
+					'title' => __( 'Delete Cache', 'classic-cache' ),
+					'meta' => array( 'title' => __( 'Delete cache of the current page', 'classic-cache' ) ),
 					'href' => wp_nonce_url( admin_url( 'index.php?action=delcachepage&path=' . rawurlencode( $path ) ), 'delete-cache-' . $path . '_0', 'nonce' )
 					) );
 	}
@@ -32,8 +32,8 @@ function wpsc_admin_bar_render( $wp_admin_bar ) {
 		$wp_admin_bar->add_menu( array(
 					'parent' => '',
 					'id' => 'delete-cache',
-					'title' => __( 'Delete Cache', 'wp-super-cache' ),
-					'meta' => array( 'title' => __( 'Delete Super Cache cached files', 'wp-super-cache' ) ),
+					'title' => __( 'Delete Cache', 'classic-cache' ),
+					'meta' => array( 'title' => __( 'Delete Super Cache cached files', 'classic-cache' ) ),
 					'href' => wp_nonce_url( admin_url( 'index.php?admin=1&action=delcachepage&path=' . rawurlencode( trailingslashit( $path_to_home ) ) ), 'delete-cache-' . trailingslashit( $path_to_home ) . '_1', 'nonce'  )
 					) );
 	}

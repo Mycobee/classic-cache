@@ -308,7 +308,7 @@ class WP_Super_Cache_Rest_Update_Settings extends WP_REST_Controller {
 			}
 
 			if ( 1 == ini_get( 'zlib.output_compression' ) || "on" == strtolower( ini_get( 'zlib.output_compression' ) ) ) {
-				return __( "You attempted to enable compression but `zlib.output_compression` is enabled. See #21 in the Troubleshooting section of the readme file.", 'wp-super-cache' );
+				return __( "You attempted to enable compression but `zlib.output_compression` is enabled. See #21 in the Troubleshooting section of the readme file.", 'classic-cache' );
 			}
 
 			if ( $new_cache_compression != $cache_compression ) {

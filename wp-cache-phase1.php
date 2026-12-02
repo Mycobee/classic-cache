@@ -14,7 +14,7 @@ if ( ! @include WPCACHECONFIGPATH . '/wp-cache-config.php' ) {
 	return false;
 }
 
-// points at the wp-super-cache plugin directory because sometimes file paths are weird. Edge cases,
+// points at the classic-cache plugin directory because sometimes file paths are weird. Edge cases,
 if ( ! defined( 'WPCACHEHOME' ) ) {
 	define( 'WPCACHEHOME', __DIR__ . '/' );
 }
@@ -49,7 +49,7 @@ $wp_cache_phase1_loaded = true;
 $mutex_filename = 'wp_cache_mutex.lock';
 $new_cache      = false;
 
-// write a plugin to extend wp-super-cache!
+// write a plugin to extend classic-cache!
 if ( ! isset( $wp_cache_plugins_dir ) ) {
 	$wp_cache_plugins_dir = WPCACHEHOME . 'plugins';
 }
@@ -61,7 +61,7 @@ if ( isset( $_GET['donotcachepage'] ) && isset( $cache_page_secret ) && $_GET['d
 	}
 }
 
-// Load wp-super-cache plugins
+// Load classic-cache plugins
 $plugins = glob( $wp_cache_plugins_dir . '/*.php' );
 if ( is_array( $plugins ) ) {
 	foreach ( $plugins as $plugin ) {

@@ -50,7 +50,7 @@ class AdminTabsRenderTest extends WP_UnitTestCase {
 		// The settings page stops with an error when the site has no permalinks.
 		$this->set_permalink_structure( '/%postname%/' );
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
-		set_current_screen( 'settings_page_wpsupercache' );
+		set_current_screen( 'settings_page_classic-cache' );
 	}
 
 	public function tear_down() {

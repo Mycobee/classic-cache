@@ -1,6 +1,6 @@
 <?php
 /**
- * The WP Super Cache admin settings screen: menu / network-menu registration,
+ * The Classic Cache admin settings screen: menu / network-menu registration,
  * style and script enqueue (+ install-plugin AJAX), the error-checks filter,
  * the admin_init update handler, the main settings-page renderer (including its
  * inline toggleLayer JavaScript), the tabs, the admin-bar render, and the
@@ -23,7 +23,7 @@ function wpsc_enqueue_styles() {
 
 // Check for the page parameter to see if we're on a WPSC page.
 // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-if ( isset( $_GET['page'] ) && $_GET['page'] === 'wpsupercache' ) {
+if ( isset( $_GET['page'] ) && $_GET['page'] === 'classic-cache' ) {
 	add_action( 'admin_enqueue_scripts', 'wpsc_enqueue_styles' );
 }
 
@@ -31,14 +31,14 @@ if ( isset( $_GET['page'] ) && $_GET['page'] === 'wpsupercache' ) {
 function wp_cache_add_pages() {
 	if ( wpsupercache_site_admin() ) {
 		// In single or MS mode add this menu item too, but only for superadmins in MS mode.
-		add_options_page( 'WP Super Cache', 'WP Super Cache', 'manage_options', 'wpsupercache', 'wp_cache_manager' );
+		add_options_page( 'Classic Cache', 'Classic Cache', 'manage_options', 'classic-cache', 'wp_cache_manager' );
 	}
 }
 add_action( 'admin_menu', 'wp_cache_add_pages' );
 
 
 function wp_cache_network_pages() {
-	add_submenu_page( 'settings.php', 'WP Super Cache', 'WP Super Cache', 'manage_options', 'wpsupercache', 'wp_cache_manager' );
+	add_submenu_page( 'settings.php', 'Classic Cache', 'Classic Cache', 'manage_options', 'classic-cache', 'wp_cache_manager' );
 }
 add_action( 'network_admin_menu', 'wp_cache_network_pages' );
 
@@ -53,23 +53,23 @@ function wp_cache_manager_error_checks() {
 
 	// phpcs:ignore PHPCompatibility.IniDirectives.RemovedIniDirectives.safe_modeDeprecatedRemoved -- Version is checked before access.
 	if ( PHP_VERSION_ID < 50300 && ( ini_get( 'safe_mode' ) === '1' || strtolower( ini_get( 'safe_mode' ) ) === 'on' ) ) { // @codingStandardsIgnoreLine
-		echo '<div class="notice notice-error"><h4>' . esc_html__( 'Warning! PHP Safe Mode Enabled!', 'wp-super-cache' ) . '</h4>';
-		echo '<p>' . esc_html__( 'You may experience problems running this plugin because SAFE MODE is enabled.', 'wp-super-cache' ) . '<br />';
+		echo '<div class="notice notice-error"><h4>' . esc_html__( 'Warning! PHP Safe Mode Enabled!', 'classic-cache' ) . '</h4>';
+		echo '<p>' . esc_html__( 'You may experience problems running this plugin because SAFE MODE is enabled.', 'classic-cache' ) . '<br />';
 
 		// phpcs:ignore PHPCompatibility.IniDirectives.RemovedIniDirectives.safe_mode_gidDeprecatedRemoved -- Version is checked before access.
 		if ( ! ini_get( 'safe_mode_gid' ) ) { // @codingStandardsIgnoreLine
-			esc_html_e( 'Your server is set up to check the owner of PHP scripts before allowing them to read and write files.', 'wp-super-cache' );
+			esc_html_e( 'Your server is set up to check the owner of PHP scripts before allowing them to read and write files.', 'classic-cache' );
 			echo '<br />';
-			printf( __( 'You or an administrator may be able to make it work by changing the group owner of the plugin scripts to match that of the web server user. The group owner of the %s/cache/ directory must also be changed. See the  <a href="http://php.net/features.safe-mode">safe mode manual page</a> for further details.', 'wp-super-cache' ), esc_attr( WP_CONTENT_DIR ) );
+			printf( __( 'You or an administrator may be able to make it work by changing the group owner of the plugin scripts to match that of the web server user. The group owner of the %s/cache/ directory must also be changed. See the  <a href="http://php.net/features.safe-mode">safe mode manual page</a> for further details.', 'classic-cache' ), esc_attr( WP_CONTENT_DIR ) );
 		} else {
-			_e( 'You or an administrator must disable this. See the <a href="http://php.net/features.safe-mode">safe mode manual page</a> for further details. This cannot be disabled in a .htaccess file unfortunately. It must be done in the php.ini config file.', 'wp-super-cache' );
+			_e( 'You or an administrator must disable this. See the <a href="http://php.net/features.safe-mode">safe mode manual page</a> for further details. This cannot be disabled in a .htaccess file unfortunately. It must be done in the php.ini config file.', 'classic-cache' );
 		}
 		echo '</p></div>';
 	}
 
 	if ( '' == get_option( 'permalink_structure' ) ) {
-		echo '<div class="notice notice-error"><h4>' . __( 'Permlink Structure Error', 'wp-super-cache' ) . '</h4>';
-		echo "<p>" . __( 'A custom url or permalink structure is required for this plugin to work correctly. Please go to the <a href="options-permalink.php">Permalinks Options Page</a> to configure your permalinks.', 'wp-super-cache' ) . "</p>";
+		echo '<div class="notice notice-error"><h4>' . __( 'Permlink Structure Error', 'classic-cache' ) . '</h4>';
+		echo "<p>" . __( 'A custom url or permalink structure is required for this plugin to work correctly. Please go to the <a href="options-permalink.php">Permalinks Options Page</a> to configure your permalinks.', 'classic-cache' ) . "</p>";
 		echo '</div>';
 		return false;
 	}
@@ -77,8 +77,8 @@ function wp_cache_manager_error_checks() {
 	if ( $wp_cache_debug || ! $wp_cache_cron_check ) {
 		if ( defined( 'DISABLE_WP_CRON' ) && constant( 'DISABLE_WP_CRON' ) ) {
 			?>
-			<div class="notice notice-error"><h4><?php _e( 'CRON System Disabled', 'wp-super-cache' ); ?></h4>
-			<p><?php _e( 'The WordPress CRON jobs system is disabled. This means the garbage collection system will not work unless you run the CRON system manually.', 'wp-super-cache' ); ?></p>
+			<div class="notice notice-error"><h4><?php _e( 'CRON System Disabled', 'classic-cache' ); ?></h4>
+			<p><?php _e( 'The ClassicPress CRON jobs system is disabled. This means the garbage collection system will not work unless you run the CRON system manually.', 'classic-cache' ); ?></p>
 			</div>
 			<?php
 		} elseif ( function_exists( "wp_remote_get" ) == false ) {
@@ -87,9 +87,9 @@ function wp_cache_manager_error_checks() {
 				$hostname = substr( $hostname, 0, strpos( $hostname, '/' ) );
 			$ip = gethostbyname( $hostname );
 			if( substr( $ip, 0, 3 ) == '127' || substr( $ip, 0, 7 ) == '192.168' ) {
-				?><div class="notice notice-warning"><h4><?php printf( __( 'Warning! Your hostname "%s" resolves to %s', 'wp-super-cache' ), $hostname, $ip ); ?></h4>
-					<p><?php printf( __( 'Your server thinks your hostname resolves to %s. Some services such as garbage collection by this plugin, and WordPress scheduled posts may not operate correctly.', 'wp-super-cache' ), $ip ); ?></p>
-					<p><?php printf( __( 'Please see entry 16 in the <a href="%s">Troubleshooting section</a> of the readme.txt', 'wp-super-cache' ), 'https://wordpress.org/plugins/wp-super-cache/faq/' ); ?></p>
+				?><div class="notice notice-warning"><h4><?php printf( __( 'Warning! Your hostname "%s" resolves to %s', 'classic-cache' ), $hostname, $ip ); ?></h4>
+					<p><?php printf( __( 'Your server thinks your hostname resolves to %s. Some services such as garbage collection by this plugin, and ClassicPress scheduled posts may not operate correctly.', 'classic-cache' ), $ip ); ?></p>
+					<p><?php printf( __( 'Please see entry 16 in the <a href="%s">Troubleshooting section</a> of the readme.txt', 'classic-cache' ), 'https://github.com/Mycobee/classic-cache/blob/classicpress/readme.txt' ); ?></p>
 					</div>
 					<?php
 					return false;
@@ -102,8 +102,8 @@ function wp_cache_manager_error_checks() {
 			if( is_array( $cron ) ) {
 				if( $cron[ 'response' ][ 'code' ] == '404' ) {
 					?><div class="notice notice-error"><h4>Warning! wp-cron.php not found!</h4>
-					<p><?php _e( 'Unfortunately, WordPress cannot find the file wp-cron.php. This script is required for the correct operation of garbage collection by this plugin, WordPress scheduled posts as well as other critical activities.', 'wp-super-cache' ); ?></p>
-					<p><?php printf( __( 'Please see entry 16 in the <a href="%s">Troubleshooting section</a> of the readme.txt', 'wp-super-cache' ), 'https://wordpress.org/plugins/wp-super-cache/faq/' ); ?></p>
+					<p><?php _e( 'Unfortunately, ClassicPress cannot find the file wp-cron.php. This script is required for the correct operation of garbage collection by this plugin, ClassicPress scheduled posts as well as other critical activities.', 'classic-cache' ); ?></p>
+					<p><?php printf( __( 'Please see entry 16 in the <a href="%s">Troubleshooting section</a> of the readme.txt', 'classic-cache' ), 'https://github.com/Mycobee/classic-cache/blob/classicpress/readme.txt' ); ?></p>
 					</div>
 					<?php
 				} else {
@@ -118,7 +118,7 @@ function wp_cache_manager_error_checks() {
 		! wp_cache_verify_config_file() ||
 		! wp_cache_verify_cache_dir()
 	) {
-		echo '<p>' . __( "Cannot continue... fix previous problems and retry.", 'wp-super-cache' ) . '</p>';
+		echo '<p>' . __( "Cannot continue... fix previous problems and retry.", 'classic-cache' ) . '</p>';
 		return false;
 	}
 
@@ -134,8 +134,8 @@ function wp_cache_manager_error_checks() {
 	}
 
 	if ( 1 == ini_get( 'zlib.output_compression' ) || "on" == strtolower( ini_get( 'zlib.output_compression' ) ) ) {
-		?><div class="notice notice-warning"><h4><?php _e( 'Zlib Output Compression Enabled!', 'wp-super-cache' ); ?></h4>
-		<p><?php _e( 'PHP is compressing the data sent to the visitors of your site. Disabling this is recommended as the plugin caches the compressed output once instead of compressing the same page over and over again. Also see #21 in the Troubleshooting section. See <a href="http://php.net/manual/en/zlib.configuration.php">this page</a> for instructions on modifying your php.ini.', 'wp-super-cache' ); ?></p></div><?php
+		?><div class="notice notice-warning"><h4><?php _e( 'Zlib Output Compression Enabled!', 'classic-cache' ); ?></h4>
+		<p><?php _e( 'PHP is compressing the data sent to the visitors of your site. Disabling this is recommended as the plugin caches the compressed output once instead of compressing the same page over and over again. Also see #21 in the Troubleshooting section. See <a href="http://php.net/manual/en/zlib.configuration.php">this page</a> for instructions on modifying your php.ini.', 'classic-cache' ); ?></p></div><?php
 	}
 
 	if (
@@ -145,19 +145,19 @@ function wp_cache_manager_error_checks() {
 		! got_mod_rewrite() &&
 		! $is_nginx
 	) {
-		?><div class="notice notice-warning"><h4><?php _e( 'Mod rewrite may not be installed!', 'wp-super-cache' ); ?></h4>
-		<p><?php _e( 'It appears that mod_rewrite is not installed. Sometimes this check isn&#8217;t 100% reliable, especially if you are not using Apache. Please verify that the mod_rewrite module is loaded. It is required for serving Super Cache static files in expert mode. You will still be able to simple mode.', 'wp-super-cache' ); ?></p></div><?php
+		?><div class="notice notice-warning"><h4><?php _e( 'Mod rewrite may not be installed!', 'classic-cache' ); ?></h4>
+		<p><?php _e( 'It appears that mod_rewrite is not installed. Sometimes this check isn&#8217;t 100% reliable, especially if you are not using Apache. Please verify that the mod_rewrite module is loaded. It is required for serving Super Cache static files in expert mode. You will still be able to simple mode.', 'classic-cache' ); ?></p></div><?php
 	}
 
 	if( !is_writeable_ACLSafe( $wp_cache_config_file ) ) {
 		if ( !defined( 'SUBMITDISABLED' ) )
 			define( "SUBMITDISABLED", 'disabled style="color: #aaa" ' );
-		?><div class="notice notice-error"><h4><?php _e( 'Read Only Mode. Configuration cannot be changed.', 'wp-super-cache' ); ?></h4>
-		<p><?php printf( __( 'The WP Super Cache configuration file is <code>%s/wp-cache-config.php</code> and cannot be modified. That file must be writeable by the web server to make any changes.', 'wp-super-cache' ), WPCACHECONFIGPATH ); ?>
-		<?php _e( 'A simple way of doing that is by changing the permissions temporarily using the CHMOD command or through your ftp client. Make sure it&#8217;s globally writeable and it should be fine.', 'wp-super-cache' ); ?></p>
-		<p><?php _e( '<a href="https://codex.wordpress.org/Changing_File_Permissions">This page</a> explains how to change file permissions.', 'wp-super-cache' ); ?></p>
-		<?php _e( 'Writeable:', 'wp-super-cache' ); ?> <code>chmod 666 <?php echo WPCACHECONFIGPATH; ?>/wp-cache-config.php</code><br />
-		<?php _e( 'Read-only:', 'wp-super-cache' ); ?> <code>chmod 644 <?php echo WPCACHECONFIGPATH; ?>/wp-cache-config.php</code></p>
+		?><div class="notice notice-error"><h4><?php _e( 'Read Only Mode. Configuration cannot be changed.', 'classic-cache' ); ?></h4>
+		<p><?php printf( __( 'The Classic Cache configuration file is <code>%s/wp-cache-config.php</code> and cannot be modified. That file must be writeable by the web server to make any changes.', 'classic-cache' ), WPCACHECONFIGPATH ); ?>
+		<?php _e( 'A simple way of doing that is by changing the permissions temporarily using the CHMOD command or through your ftp client. Make sure it&#8217;s globally writeable and it should be fine.', 'classic-cache' ); ?></p>
+		<p><?php _e( '<a href="https://codex.wordpress.org/Changing_File_Permissions">This page</a> explains how to change file permissions.', 'classic-cache' ); ?></p>
+		<?php _e( 'Writeable:', 'classic-cache' ); ?> <code>chmod 666 <?php echo WPCACHECONFIGPATH; ?>/wp-cache-config.php</code><br />
+		<?php _e( 'Read-only:', 'classic-cache' ); ?> <code>chmod 644 <?php echo WPCACHECONFIGPATH; ?>/wp-cache-config.php</code></p>
 		</div><?php
 	} elseif ( !defined( 'SUBMITDISABLED' ) ) {
 		define( "SUBMITDISABLED", ' ' );
@@ -175,13 +175,13 @@ function wp_cache_manager_error_checks() {
 		$gc_flag = get_gc_flag();
 		if ( $dismiss_gc_warning == 0 ) {
 			if ( false == maybe_stop_gc( $gc_flag ) && false == wp_next_scheduled( 'wp_cache_gc' ) ) {
-				?><div class="notice notice-warning"><h4><?php _e( 'Warning! Garbage collection is not scheduled!', 'wp-super-cache' ); ?></h4>
-				<p><?php _e( 'Garbage collection by this plugin clears out expired and old cached pages on a regular basis. Use <a href="#expirytime">this form</a> to enable it.', 'wp-super-cache' ); ?> </p>
+				?><div class="notice notice-warning"><h4><?php _e( 'Warning! Garbage collection is not scheduled!', 'classic-cache' ); ?></h4>
+				<p><?php _e( 'Garbage collection by this plugin clears out expired and old cached pages on a regular basis. Use <a href="#expirytime">this form</a> to enable it.', 'classic-cache' ); ?> </p>
 				<form action="" method="POST">
 				<input type="hidden" name="action" value="dismiss_gc_warning" />
 				<input type="hidden" name="page" value="wpsupercache" />
 				<?php wp_nonce_field( 'wp-cache' ); ?>
-				<input class='button-secondary' type='submit' value='<?php _e( 'Dismiss', 'wp-super-cache' ); ?>' />
+				<input class='button-secondary' type='submit' value='<?php _e( 'Dismiss', 'classic-cache' ); ?>' />
 				</form>
 				<br />
 				</div>
@@ -201,14 +201,14 @@ function wp_cache_manager_error_checks() {
 	if( $dismiss_readable_warning == 0 && is_writeable_ACLSafe( WP_CONTENT_DIR . '/' ) ) {
 		$wp_content_mode = decoct( fileperms( WP_CONTENT_DIR . '/' ) & 0777 );
 		if( substr( $wp_content_mode, -2 ) == '77' ) {
-			?><div class="notice notice-warning"><h4><?php printf( __( 'Warning! %s is writeable!', 'wp-super-cache' ), WP_CONTENT_DIR ); ?></h4>
-			<p><?php printf( __( 'You should change the permissions on %s and make it more restrictive. Use your ftp client, or the following command to fix things:', 'wp-super-cache' ), WP_CONTENT_DIR ); ?> <code>chmod 755 <?php echo WP_CONTENT_DIR; ?>/</code></p>
-			<p><?php _e( '<a href="https://codex.wordpress.org/Changing_File_Permissions">This page</a> explains how to change file permissions.', 'wp-super-cache' ); ?></p>
+			?><div class="notice notice-warning"><h4><?php printf( __( 'Warning! %s is writeable!', 'classic-cache' ), WP_CONTENT_DIR ); ?></h4>
+			<p><?php printf( __( 'You should change the permissions on %s and make it more restrictive. Use your ftp client, or the following command to fix things:', 'classic-cache' ), WP_CONTENT_DIR ); ?> <code>chmod 755 <?php echo WP_CONTENT_DIR; ?>/</code></p>
+			<p><?php _e( '<a href="https://codex.wordpress.org/Changing_File_Permissions">This page</a> explains how to change file permissions.', 'classic-cache' ); ?></p>
 			<form action="" method="POST">
 			<input type="hidden" name="action" value="dismiss_readable_warning" />
 			<input type="hidden" name="page" value="wpsupercache" />
 			<?php wp_nonce_field( 'wp-cache' ); ?>
-			<input class='button-secondary' type='submit' value='<?php _e( 'Dismiss', 'wp-super-cache' ); ?>' />
+			<input class='button-secondary' type='submit' value='<?php _e( 'Dismiss', 'classic-cache' ); ?>' />
 			</form>
 			<br />
 			</div>
@@ -230,8 +230,8 @@ function wp_cache_manager_error_checks() {
 			&& ! $wp_cache_mobile_enabled
 			&& strpos( $scrules, addcslashes( str_replace( ', ', '|', $wp_cache_mobile_browsers ), ' ' ) )
 		) {
-			echo '<div class="notice notice-warning"><h4>' . esc_html__( 'Mobile rewrite rules detected', 'wp-super-cache' ) . '</h4>';
-			echo '<p>' . esc_html__( 'For best performance you should enable "Mobile device support" or delete the mobile rewrite rules in your .htaccess. Look for the 2 lines with the text "2.0\ MMP|240x320" and delete those.', 'wp-super-cache' ) . '</p><p>' . esc_html__( 'This will have no affect on ordinary users but mobile users will see uncached pages.', 'wp-super-cache' ) . '</p></div>';
+			echo '<div class="notice notice-warning"><h4>' . esc_html__( 'Mobile rewrite rules detected', 'classic-cache' ) . '</h4>';
+			echo '<p>' . esc_html__( 'For best performance you should enable "Mobile device support" or delete the mobile rewrite rules in your .htaccess. Look for the 2 lines with the text "2.0\ MMP|240x320" and delete those.', 'classic-cache' ) . '</p><p>' . esc_html__( 'This will have no affect on ordinary users but mobile users will see uncached pages.', 'classic-cache' ) . '</p></div>';
 		} elseif (
 			$wp_cache_mod_rewrite
 			&& $cache_enabled
@@ -249,21 +249,21 @@ function wp_cache_manager_error_checks() {
 			)
 		) {
 			?>
-			<div class="notice notice-warning"><h4><?php esc_html_e( 'Rewrite rules must be updated', 'wp-super-cache' ); ?></h4>
-			<p><?php esc_html_e( 'The rewrite rules required by this plugin have changed or are missing. ', 'wp-super-cache' ); ?>
-			<?php esc_html_e( 'Mobile support requires extra rules in your .htaccess file, or you can set the plugin to simple mode. Here are your options (in order of difficulty):', 'wp-super-cache' ); ?></p>
-			<ol><li> <?php esc_html_e( 'Set the plugin to simple mode and enable mobile support.', 'wp-super-cache' ); ?></li>
-			<li> <?php _e( 'Scroll down the Advanced Settings page and click the <strong>Update Mod_Rewrite Rules</strong> button.', 'wp-super-cache' ); ?></li>
+			<div class="notice notice-warning"><h4><?php esc_html_e( 'Rewrite rules must be updated', 'classic-cache' ); ?></h4>
+			<p><?php esc_html_e( 'The rewrite rules required by this plugin have changed or are missing. ', 'classic-cache' ); ?>
+			<?php esc_html_e( 'Mobile support requires extra rules in your .htaccess file, or you can set the plugin to simple mode. Here are your options (in order of difficulty):', 'classic-cache' ); ?></p>
+			<ol><li> <?php esc_html_e( 'Set the plugin to simple mode and enable mobile support.', 'classic-cache' ); ?></li>
+			<li> <?php _e( 'Scroll down the Advanced Settings page and click the <strong>Update Mod_Rewrite Rules</strong> button.', 'classic-cache' ); ?></li>
 			<li>
 			<?php
 			// translators: %s is the path to the .htaccess file.
-			printf( wp_kses( __( 'Delete the plugin mod_rewrite rules in %s.htaccess enclosed by <code># BEGIN WPSuperCache</code> and <code># END WPSuperCache</code> and let the plugin regenerate them by reloading this page.', 'wp-super-cache' ), array( 'code' => array() ) ), esc_html( $home_path ) );
+			printf( wp_kses( __( 'Delete the plugin mod_rewrite rules in %s.htaccess enclosed by <code># BEGIN WPSuperCache</code> and <code># END WPSuperCache</code> and let the plugin regenerate them by reloading this page.', 'classic-cache' ), array( 'code' => array() ) ), esc_html( $home_path ) );
 			?>
 			</li>
 			<li>
 			<?php
 			// translators: %1$s is the path to the .htaccess file, %2$s is the logged-in cookie name.
-			printf( wp_kses( __( 'Add the rules yourself. Edit %1$s.htaccess and find the block of code enclosed by the lines <code># BEGIN WPSuperCache</code> and <code># END WPSuperCache</code>. There are two sections that look very similar. Just below the line <code>%%{HTTP:Cookie} !^.*(comment_author_|%2$s|wp-postpass_).*$</code> add these lines: (do it twice, once for each section)', 'wp-super-cache' ), array( 'code' => array() ) ), esc_html( $home_path ), esc_html( wpsc_get_logged_in_cookie() ) );
+			printf( wp_kses( __( 'Add the rules yourself. Edit %1$s.htaccess and find the block of code enclosed by the lines <code># BEGIN WPSuperCache</code> and <code># END WPSuperCache</code>. There are two sections that look very similar. Just below the line <code>%%{HTTP:Cookie} !^.*(comment_author_|%2$s|wp-postpass_).*$</code> add these lines: (do it twice, once for each section)', 'classic-cache' ), array( 'code' => array() ) ), esc_html( $home_path ), esc_html( wpsc_get_logged_in_cookie() ) );
 			?>
 			</p>
 			<div style='padding: 2px; margin: 2px; border: 1px solid #333; width:400px; overflow: scroll'><pre><?php echo "RewriteCond %{HTTP_user_agent} !^.*(" . addcslashes( str_replace( ', ', '|', $wp_cache_mobile_browsers ), ' ' ) . ").*\nRewriteCond %{HTTP_user_agent} !^(" . addcslashes( str_replace( ', ', '|', $wp_cache_mobile_prefixes ), ' ' ) . ").*"; ?></pre></div></li></ol></div><?php
@@ -276,24 +276,24 @@ function wp_cache_manager_error_checks() {
 			&& $scrules == '' // phpcs:ignore Universal.Operators.StrictComparisons.LooseEqual
 		) {
 			?>
-			<div class='notice notice-warning'><h4><?php esc_html_e( 'Rewrite rules must be updated', 'wp-super-cache' ); ?></h4>
-			<p><?php esc_html_e( 'The rewrite rules required by this plugin have changed or are missing. ', 'wp-super-cache' ); ?>
-			<?php esc_html_e( 'Scroll down the Advanced Settings page and click the <strong>Update Mod_Rewrite Rules</strong> button.', 'wp-super-cache' ); ?></p></div>
+			<div class='notice notice-warning'><h4><?php esc_html_e( 'Rewrite rules must be updated', 'classic-cache' ); ?></h4>
+			<p><?php esc_html_e( 'The rewrite rules required by this plugin have changed or are missing. ', 'classic-cache' ); ?>
+			<?php esc_html_e( 'Scroll down the Advanced Settings page and click the <strong>Update Mod_Rewrite Rules</strong> button.', 'classic-cache' ); ?></p></div>
 			<?php
 		}
 	}
 
 	if ( ! $is_nginx && $wp_cache_mod_rewrite && $super_cache_enabled && function_exists( 'apache_get_modules' ) ) {
 		$mods = apache_get_modules();
-		$required_modules = array( 'mod_mime' => __( 'Required to serve compressed supercache files properly.', 'wp-super-cache' ), 'mod_headers' => __( 'Required to set caching information on supercache pages. IE7 users will see old pages without this module.', 'wp-super-cache' ), 'mod_expires' => __( 'Set the expiry date on supercached pages. Visitors may not see new pages when they refresh or leave comments without this module.', 'wp-super-cache' ) );
+		$required_modules = array( 'mod_mime' => __( 'Required to serve compressed supercache files properly.', 'classic-cache' ), 'mod_headers' => __( 'Required to set caching information on supercache pages. IE7 users will see old pages without this module.', 'classic-cache' ), 'mod_expires' => __( 'Set the expiry date on supercached pages. Visitors may not see new pages when they refresh or leave comments without this module.', 'classic-cache' ) );
 		foreach( $required_modules as $req => $desc ) {
 			if( !in_array( $req, $mods ) ) {
 				$missing_mods[ $req ] = $desc;
 			}
 		}
 		if( isset( $missing_mods) && is_array( $missing_mods ) ) {
-			?><div class='notice notice-warning'><h4><?php _e( 'Missing Apache Modules', 'wp-super-cache' ); ?></h4>
-			<p><?php __( 'The following Apache modules are missing. The plugin will work in simple mode without them but in expert mode, your visitors may see corrupted pages or out of date content however.', 'wp-super-cache' ); ?></p><?php
+			?><div class='notice notice-warning'><h4><?php _e( 'Missing Apache Modules', 'classic-cache' ); ?></h4>
+			<p><?php __( 'The following Apache modules are missing. The plugin will work in simple mode without them but in expert mode, your visitors may see corrupted pages or out of date content however.', 'classic-cache' ); ?></p><?php
 			echo "<ul>";
 			foreach( $missing_mods as $req => $desc ) {
 				echo "<li> $req - $desc</li>";
@@ -311,13 +311,13 @@ function wp_cache_manager_error_checks() {
 	}
 	if ( ! $is_nginx && $dismiss_htaccess_warning == 0 && $wp_cache_mod_rewrite && $super_cache_enabled && get_option( 'siteurl' ) != get_option( 'home' ) ) { // phpcs:ignore Universal.Operators.StrictComparisons.LooseEqual,Universal.Operators.StrictComparisons.LooseNotEqual
 		?>
-		<div class="notice notice-info"><h4><?php esc_html_e( '.htaccess file may need to be moved', 'wp-super-cache' ); ?></h4>
-		<p><?php _e( 'It appears you have WordPress installed in a sub directory as described <a href="https://codex.wordpress.org/Giving_WordPress_Its_Own_Directory">here</a>. Unfortunately, WordPress writes to the .htaccess in the install directory, not where your site is served from.<br />When you update the rewrite rules in this plugin you will have to copy the file to where your site is hosted. This will be fixed in the future.', 'wp-super-cache' ); ?></p>
+		<div class="notice notice-info"><h4><?php esc_html_e( '.htaccess file may need to be moved', 'classic-cache' ); ?></h4>
+		<p><?php _e( 'It appears you have ClassicPress installed in a sub directory as described <a href="https://codex.wordpress.org/Giving_WordPress_Its_Own_Directory">here</a>. Unfortunately, ClassicPress writes to the .htaccess in the install directory, not where your site is served from.<br />When you update the rewrite rules in this plugin you will have to copy the file to where your site is hosted. This will be fixed in the future.', 'classic-cache' ); ?></p>
 		<form action="" method="POST">
 		<input type="hidden" name="action" value="dismiss_htaccess_warning" />
 		<input type="hidden" name="page" value="wpsupercache" />
 		<?php wp_nonce_field( 'wp-cache' ); ?>
-		<input class='button-secondary' type='submit' value='<?php _e( 'Dismiss', 'wp-super-cache' ); ?>' />
+		<input class='button-secondary' type='submit' value='<?php _e( 'Dismiss', 'classic-cache' ); ?>' />
 		</form>
 		<br />
 		</div><?php
@@ -545,7 +545,7 @@ function wp_cache_manager_updates() {
 				$new_cache_compression = 0;
 			}
 			if ( 1 == ini_get( 'zlib.output_compression' ) || "on" == strtolower( ini_get( 'zlib.output_compression' ) ) ) {
-				echo '<div class="notice notice-error">' . __( "<strong>Warning!</strong> You attempted to enable compression but <code>zlib.output_compression</code> is enabled. See #21 in the Troubleshooting section of the readme file.", 'wp-super-cache' ) . '</div>';
+				echo '<div class="notice notice-error">' . __( "<strong>Warning!</strong> You attempted to enable compression but <code>zlib.output_compression</code> is enabled. See #21 in the Troubleshooting section of the readme file.", 'classic-cache' ) . '</div>';
 			} elseif ( $new_cache_compression !== (int) $cache_compression ) {
 				$cache_compression = $new_cache_compression;
 				wp_cache_replace_line( '^ *\$cache_compression', "\$cache_compression = $cache_compression;", $wp_cache_config_file );
@@ -557,7 +557,7 @@ function wp_cache_manager_updates() {
 		}
 	}
 }
-if ( isset( $_GET[ 'page' ] ) && $_GET[ 'page' ] == 'wpsupercache' )
+if ( isset( $_GET[ 'page' ] ) && $_GET[ 'page' ] == 'classic-cache' )
 	add_action( 'admin_init', 'wp_cache_manager_updates' );
 
 function wp_cache_manager() {
@@ -660,13 +660,13 @@ table.wpsc-settings-table {
 		$wp_cache_mod_rewrite = 1;
 	}
 
-	$admin_url = admin_url( 'options-general.php?page=wpsupercache' );
+	$admin_url = admin_url( 'options-general.php?page=classic-cache' );
 	$curr_tab  = ! empty( $_GET['tab'] ) ? sanitize_text_field( stripslashes( $_GET['tab'] ) ) : ''; // WPCS: sanitization ok.
 	if ( empty( $curr_tab ) ) {
 		$curr_tab = 'easy';
 		if ( $wp_cache_mod_rewrite ) {
 			$curr_tab = 'settings';
-			echo '<div class="notice notice-info is-dismissible"><p>' .  __( 'Notice: <em>Expert mode caching enabled</em>. Showing Advanced Settings Page by default.', 'wp-super-cache' ) . '</p></div>';
+			echo '<div class="notice notice-info is-dismissible"><p>' .  __( 'Notice: <em>Expert mode caching enabled</em>. Showing Advanced Settings Page by default.', 'classic-cache' ) . '</p></div>';
 		}
 	}
 
@@ -690,7 +690,7 @@ table.wpsc-settings-table {
 
 	if ( isset( $_REQUEST['wp_restore_config'] ) && $valid_nonce ) {
 		unlink( $wp_cache_config_file );
-		echo '<strong>' . esc_html__( 'Configuration file changed, some values might be wrong. Load the page again from the "Settings" menu to reset them.', 'wp-super-cache' ) . '</strong>';
+		echo '<strong>' . esc_html__( 'Configuration file changed, some values might be wrong. Load the page again from the "Settings" menu to reset them.', 'classic-cache' ) . '</strong>';
 	}
 
 	if ( substr( get_option( 'permalink_structure' ), -1 ) == '/' ) {
@@ -839,24 +839,24 @@ table.wpsc-settings-table {
 	<!-- TODO: Hide #wpsc-callout from all pages except the Easy tab -->
 	<div class="wpsc-card" id="wpsc-callout">
 	<?php if ( ! empty( $wpsc_promo_links ) && is_array( $wpsc_promo_links ) ) : ?>
-	<h4><?php esc_html_e( 'Other Site Tools', 'wp-super-cache' ); ?></h4>
+	<h4><?php esc_html_e( 'Other Site Tools', 'classic-cache' ); ?></h4>
 	<ul style="list-style: square; margin-left: 2em;">
-		<li><a href="<?php echo esc_url( $wpsc_promo_links['boost'] ); ?>"><?php esc_html_e( 'Boost your page speed scores', 'wp-super-cache' ); ?></a></li>
-		<li><a href="<?php echo esc_url( $wpsc_promo_links['photon'] ); ?>"><?php esc_html_e( 'Speed up images and photos (free)', 'wp-super-cache' ); ?></a></li>
-		<li><a href="<?php echo esc_url( $wpsc_promo_links['videopress'] ); ?>"><?php esc_html_e( 'Fast video hosting (paid)', 'wp-super-cache' ); ?></a></li>
-		<li><a href="<?php echo esc_url( $wpsc_promo_links['crowdsignal'] ); ?>"><?php esc_html_e( 'Add Surveys and Polls to your site', 'wp-super-cache' ); ?></a></li>
+		<li><a href="<?php echo esc_url( $wpsc_promo_links['boost'] ); ?>"><?php esc_html_e( 'Boost your page speed scores', 'classic-cache' ); ?></a></li>
+		<li><a href="<?php echo esc_url( $wpsc_promo_links['photon'] ); ?>"><?php esc_html_e( 'Speed up images and photos (free)', 'classic-cache' ); ?></a></li>
+		<li><a href="<?php echo esc_url( $wpsc_promo_links['videopress'] ); ?>"><?php esc_html_e( 'Fast video hosting (paid)', 'classic-cache' ); ?></a></li>
+		<li><a href="<?php echo esc_url( $wpsc_promo_links['crowdsignal'] ); ?>"><?php esc_html_e( 'Add Surveys and Polls to your site', 'classic-cache' ); ?></a></li>
 	</ul>
 	<?php endif; ?>
-	<h4><?php _e( 'Need Help?', 'wp-super-cache' ); ?></h4>
+	<h4><?php _e( 'Need Help?', 'classic-cache' ); ?></h4>
 	<ol>
-	<li><?php printf( __( 'Use the <a href="%1$s">Debug tab</a> for diagnostics.', 'wp-super-cache' ), admin_url( 'options-general.php?page=wpsupercache&tab=debug' ) ); ?></li>
+	<li><?php printf( __( 'Use the <a href="%1$s">Debug tab</a> for diagnostics.', 'classic-cache' ), admin_url( 'options-general.php?page=classic-cache&tab=debug' ) ); ?></li>
 	<li>
 		<?php
 			echo wp_kses_post(
 				sprintf(
 					/* translators: %s is the URL for the documentation. */
-					__( 'Check out the <a href="%s">plugin documentation</a>.', 'wp-super-cache' ),
-					'https://jetpack.com/support/wp-super-cache/'
+					__( 'Check out the <a href="%s">plugin documentation</a>.', 'classic-cache' ),
+					'https://github.com/Mycobee/classic-cache'
 				)
 			);
 		?>
@@ -866,16 +866,16 @@ table.wpsc-settings-table {
 			echo wp_kses_post(
 				sprintf(
 					/* translators: %1$s is the URL for the support forum. */
-					__( 'Visit the <a href="%1$s">support forum</a>.', 'wp-super-cache' ),
-					'https://wordpress.org/support/plugin/wp-super-cache/'
+					__( 'Visit the <a href="%1$s">support forum</a>.', 'classic-cache' ),
+					'https://github.com/Mycobee/classic-cache/issues'
 				)
 			);
 		?>
 	</li>
-	<li><?php printf( __( 'Try out the <a href="%1$s">development version</a> for the latest fixes (<a href="%2$s">changelog</a>).', 'wp-super-cache' ), 'https://odd.blog/y/2o', 'https://plugins.trac.wordpress.org/log/wp-super-cache/' ); ?></li>
+	<li><?php printf( __( 'Try out the <a href="%1$s">development version</a> for the latest fixes (<a href="%2$s">changelog</a>).', 'classic-cache' ), 'https://github.com/Mycobee/classic-cache', 'https://github.com/Mycobee/classic-cache/releases' ); ?></li>
 	</ol>
-	<h4><?php esc_html_e( 'Rate This Plugin', 'wp-super-cache' ); ?></h4>
-	<p><?php printf( __( 'Please <a href="%s">rate us</a> and give feedback.', 'wp-super-cache' ), 'https://wordpress.org/support/plugin/wp-super-cache/reviews?rate=5#new-post' ); ?></p>
+	<h4><?php esc_html_e( 'Rate This Plugin', 'classic-cache' ); ?></h4>
+	<p><?php printf( __( 'Please <a href="%s">rate us</a> and give feedback.', 'classic-cache' ), 'https://github.com/Mycobee/classic-cache' ); ?></p>
 
 	<?php
 	if ( isset( $wp_supercache_cache_list ) && $wp_supercache_cache_list ) {
@@ -884,12 +884,12 @@ table.wpsc-settings-table {
 			$start_date = time();
 		}
 		?>
-		<p><?php printf( __( 'Cached pages since %1$s : <strong>%2$s</strong>', 'wp-super-cache' ), date( 'M j, Y', $start_date ), number_format( get_option( 'wpsupercache_count' ) ) ); ?></p>
+		<p><?php printf( __( 'Cached pages since %1$s : <strong>%2$s</strong>', 'classic-cache' ), date( 'M j, Y', $start_date ), number_format( get_option( 'wpsupercache_count' ) ) ); ?></p>
 		<?php
 		$supercache_last_cached_option = get_option( 'supercache_last_cached' );
 		if ( is_array( $supercache_last_cached_option ) ) {
 			?>
-		<p><?php _e( 'Newest Cached Pages:', 'wp-super-cache' ); ?><ol>
+		<p><?php _e( 'Newest Cached Pages:', 'classic-cache' ); ?><ol>
 			<?php
 			foreach ( array_reverse( $supercache_last_cached_option ) as $url ) {
 				if ( ! is_array( $url ) ) {
@@ -897,11 +897,11 @@ table.wpsc-settings-table {
 				}
 				$since = time() - strtotime( $url['date'] ?? '' );
 				// translators: %s is the number of seconds since the page was cached.
-				echo "<li><a title='" . sprintf( esc_html__( 'Cached %s seconds ago', 'wp-super-cache' ), (int) $since ) . "' href='" . esc_url( site_url( $url['url'] ?? '' ) ) . "'>" . esc_html( substr( $url['url'] ?? '', 0, 20 ) ) . "</a></li>\n";
+				echo "<li><a title='" . sprintf( esc_html__( 'Cached %s seconds ago', 'classic-cache' ), (int) $since ) . "' href='" . esc_url( site_url( $url['url'] ?? '' ) ) . "'>" . esc_html( substr( $url['url'] ?? '', 0, 20 ) ) . "</a></li>\n";
 			}
 			?>
 			</ol>
-			<small><?php esc_html_e( '(may not always be accurate on busy sites)', 'wp-super-cache' ); ?></small>
+			<small><?php esc_html_e( '(may not always be accurate on busy sites)', 'classic-cache' ); ?></small>
 		</p>
 			<?php
 		}
@@ -921,9 +921,9 @@ table.wpsc-settings-table {
 
 function wpsc_plugins_tab() {
 	echo '<div class="wpsc-card">';
-	echo '<p>' . esc_html__( 'Cache plugins are PHP scripts you\'ll find in a dedicated folder inside the WP Super Cache folder (wp-super-cache/plugins/). They load at the same time as WP Super Cache, and before regular WordPress plugins.', 'wp-super-cache' ) . '</p>';
-	echo '<p>' . esc_html__( 'Keep in mind that cache plugins are for advanced users only. To create and manage them, you\'ll need extensive knowledge of both PHP and WordPress actions.', 'wp-super-cache' ) . '</p>';
-	echo '<p>' . sprintf( __( '<strong>Warning</strong>! Due to the way WordPress upgrades plugins, the ones you upload to the WP Super Cache folder (wp-super-cache/plugins/) will be deleted when you upgrade WP Super Cache. To avoid this loss, load your cache plugins from a different location. When you set <strong>$wp_cache_plugins_dir</strong> to the new location in wp-config.php, WP Super Cache will look there instead. <br />You can find additional details in the <a href="%s">developer documentation</a>.', 'wp-super-cache' ), 'https://odd.blog/wp-super-cache-developers/' ) . '</p>';
+	echo '<p>' . esc_html__( 'Cache plugins are PHP scripts you\'ll find in a dedicated folder inside the Classic Cache folder (classic-cache/plugins/). They load at the same time as Classic Cache, and before regular ClassicPress plugins.', 'classic-cache' ) . '</p>';
+	echo '<p>' . esc_html__( 'Keep in mind that cache plugins are for advanced users only. To create and manage them, you\'ll need extensive knowledge of both PHP and ClassicPress actions.', 'classic-cache' ) . '</p>';
+	echo '<p>' . sprintf( __( '<strong>Warning</strong>! Due to the way ClassicPress upgrades plugins, the ones you upload to the Classic Cache folder (classic-cache/plugins/) will be deleted when you upgrade Classic Cache. To avoid this loss, load your cache plugins from a different location. When you set <strong>$wp_cache_plugins_dir</strong> to the new location in wp-config.php, Classic Cache will look there instead. <br />You can find additional details in the <a href="%s">developer documentation</a>.', 'classic-cache' ), 'https://odd.blog/wp-super-cache-developers/' ) . '</p>';
 	echo '</div>';
 	echo '<div class="wpsc-card">';
 	ob_start();
@@ -936,7 +936,7 @@ function wpsc_plugins_tab() {
 	ob_end_clean();
 
 	if ( SUBMITDISABLED == ' ' && $out != '' ) {
-		echo '<h4>' . esc_html__( 'Available Plugins', 'wp-super-cache' ) . '</h4>';
+		echo '<h4>' . esc_html__( 'Available Plugins', 'classic-cache' ) . '</h4>';
 		echo '<ol>';
 		echo $out;
 		echo '</ol>';
@@ -951,15 +951,15 @@ function wpsc_admin_tabs( $current = '' ) {
 		$current = ! empty( $_GET['tab'] ) ? stripslashes( $_GET['tab'] ) : ''; // WPCS: CSRF ok, sanitization ok.
 	}
 
-	$admin_url  = admin_url( 'options-general.php?page=wpsupercache' );
+	$admin_url  = admin_url( 'options-general.php?page=classic-cache' );
 	$admin_tabs = array(
-		'easy'     => __( 'Easy', 'wp-super-cache' ),
-		'settings' => __( 'Advanced', 'wp-super-cache' ),
-		'cdn'      => __( 'CDN', 'wp-super-cache' ),
-		'contents' => __( 'Contents', 'wp-super-cache' ),
-		'preload'  => __( 'Preload', 'wp-super-cache' ),
-		'plugins'  => __( 'Plugins', 'wp-super-cache' ),
-		'debug'    => __( 'Debug', 'wp-super-cache' ),
+		'easy'     => __( 'Easy', 'classic-cache' ),
+		'settings' => __( 'Advanced', 'classic-cache' ),
+		'cdn'      => __( 'CDN', 'classic-cache' ),
+		'contents' => __( 'Contents', 'classic-cache' ),
+		'preload'  => __( 'Preload', 'classic-cache' ),
+		'plugins'  => __( 'Plugins', 'classic-cache' ),
+		'debug'    => __( 'Debug', 'classic-cache' ),
 	);
 
 	echo '<div class="wpsc-nav-container"><ul class="wpsc-nav">';
@@ -980,7 +980,7 @@ function supercache_admin_bar_render() {
 	global $wp_admin_bar;
 
 	if ( function_exists( '_deprecated_function' ) ) {
-		_deprecated_function( __FUNCTION__, 'WP Super Cache 1.6.4' );
+		_deprecated_function( __FUNCTION__, 'Classic Cache 1.6.4' );
 	}
 
 	wpsc_admin_bar_render( $wp_admin_bar );
@@ -1021,8 +1021,7 @@ function wpsc_render_partial( $partial, array $page_vars = array() ) {
 function wpsc_render_header() {
 	?>
 		<div class="header">
-			<img class="wpsc-icon" src="<?php echo esc_url( plugin_dir_url( dirname( __DIR__ ) . '/wp-cache.php' ) . '/assets/super-cache-icon.png' ); ?>" />
-			<span class="wpsc-name"><?php echo esc_html( 'WP Super Cache' ); ?></span>
+			<span class="wpsc-name"><?php echo esc_html( 'Classic Cache' ); ?></span>
 		</div>
 	<?php
 }
@@ -1033,12 +1032,8 @@ function wpsc_render_header() {
 function wpsc_render_footer() {
 	?>
 	<div class="footer">
-		<div class="wp-super-cache-version">
-			<img class="wpsc-icon" src="<?php echo esc_url( plugin_dir_url( dirname( __DIR__ ) . '/wp-cache.php' ) . '/assets/super-cache-icon.png' ); ?>" />
-			<span class="wpsc-name"><?php echo esc_html( 'WP Super Cache' ); ?></span>
-		</div>
-		<div class="automattic-airline">
-			<img class="wpsc-icon" src="<?php echo esc_url( plugin_dir_url( dirname( __DIR__ ) . '/wp-cache.php' ) . '/assets/automattic-airline.svg' ); ?>" />
+		<div class="classic-cache-version">
+			<span class="wpsc-name"><?php echo esc_html( 'Classic Cache' ); ?></span>
 		</div>
 	</div>
 	<?php

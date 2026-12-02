@@ -1,11 +1,11 @@
 <?php
 /**
- * Plugin Name: WP Super Cache dev loopback fix
+ * Plugin Name: Classic Cache dev loopback fix
  *
  * The @wordpress/env container exposes WordPress on port 80 internally but
  * is mapped to http://localhost:8888 on the host. WordPress therefore stores
  * its site URL as http://localhost:8888, and any PHP code doing a loopback
- * HTTP request (WP Super Cache preloader, WP-Cron, REST self-calls, etc.)
+ * HTTP request (Classic Cache preloader, WP-Cron, REST self-calls, etc.)
  * will try to reach :8888 inside the container — where nothing is listening.
  *
  * This mu-plugin intercepts outgoing HTTP requests aimed at the host-side

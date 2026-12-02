@@ -154,14 +154,14 @@
 	margin-bottom: 1em;
 }
 
-.footer .wp-super-cache-version .wpsc-icon {
+.footer .classic-cache-version .wpsc-icon {
 	border-radius: 2px;
 	height: var(--icon-height);
 	width: var(--icon-height);
 	vertical-align: middle;
 }
 
-.footer .wp-super-cache-version .wpsc-name {
+.footer .classic-cache-version .wpsc-name {
 	font-family: var(--wpsc-header-font);
 	letter-spacing: -0.015em;
 	margin-left: 0.25em;
