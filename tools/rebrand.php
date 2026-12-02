@@ -64,7 +64,6 @@ const KEEP_WORDPRESS = array(
 	'WordPress Mobile Edition',
 	'WordPress Mobile Pack',
 	'WordPress MU',
-	'WordPress 2.5',
 );
 
 main();
@@ -73,12 +72,12 @@ function main() {
 	chdir( dirname( __DIR__ ) );
 	refuse_if_already_rebranded();
 	delete_upstream_files();
-	rewrite_plugin_header();
 	remove_logos();
 	foreach ( code_files() as $file ) {
 		rebrand_file( $file );
 	}
 	check_rule_counts();
+	rewrite_plugin_header();
 	rewrite_readme();
 	write_github_readme();
 	check_leftovers();
@@ -121,7 +120,7 @@ function rewrite_plugin_header() {
 
 function remove_logos() {
 	$contents = read_file( 'inc/admin-ui.php' );
-	$contents = replace_regex( '~\n\t*<div class="automattic-airline">\s*<img[^>]*/>\s*</div>~', '', $contents, 1, 'Automattic footer logo' );
+	$contents = replace_regex( '~\n\t*<div class="automattic-airline">\s*<img[^\n]*/>\s*</div>~', '', $contents, 1, 'Automattic footer logo' );
 	$contents = replace_regex( '~\n\t*<img class="wpsc-icon" src="[^\n]*super-cache-icon\.png[^\n]*/>~', '', $contents, 2, 'plugin icon' );
 	write_file( 'inc/admin-ui.php', $contents );
 }
@@ -148,6 +147,12 @@ function rebrand_file( $file ) {
 	}
 
 	$new_contents = map_outside_urls( $contents, 'rebrand_text' );
+
+	// Tests and comments describe WordPress internals, and nobody sees them.
+	if ( ! str_starts_with( $file, 'tests/' ) ) {
+		$new_contents = replace_wordpress_in_lines( $new_contents, true );
+	}
+
 	if ( $new_contents !== $contents ) {
 		write_file( $file, $new_contents );
 	}
@@ -184,7 +189,24 @@ function rebrand_text( $text ) {
 		}
 	}
 
-	return replace_wordpress( $text );
+	return $text;
+}
+
+/**
+ * Applies replace_wordpress() line by line, outside URLs.
+ *
+ * @param string $contents      The file contents.
+ * @param bool   $skip_comments Skip lines that start a code comment.
+ */
+function replace_wordpress_in_lines( $contents, $skip_comments ) {
+	$lines = explode( "\n", $contents );
+	foreach ( $lines as $index => $line ) {
+		if ( $skip_comments && preg_match( '~^\s*(\*|//|/\*|#)~', $line ) ) {
+			continue;
+		}
+		$lines[ $index ] = map_outside_urls( $line, 'replace_wordpress' );
+	}
+	return implode( "\n", $lines );
 }
 
 /**
@@ -199,9 +221,10 @@ function replace_wordpress( $text ) {
 		$text                         = str_replace( $phrase, $placeholder, $text );
 	}
 
-	// Not part of a longer name: WordPress.org, WordPress_test_cookie, phpcs sniffs such as WordPress.Security.
+	// Not part of a longer name (WordPress.org, WordPress_test_cookie, WordPress.Security sniffs), and not before a version number.
+	// A full stop at the end of a sentence is not part of a name.
 	$text = preg_replace_callback(
-		'~(?<![\w./-])WordPress(?![\w./-])~',
+		'~(?<![\w./-])WordPress(?![\w/-])(?!\.\w)(?!\s+\d)~',
 		function () {
 			rule_counts( 'WordPress' );
 			return 'ClassicPress';
@@ -246,10 +269,15 @@ function rewrite_readme() {
 	// The Jetpack mobile add-on is deleted from the fork.
 	$body = replace_regex( "/^\* \[Jetpack's Mobile Theme Module\].*\n/m", '', $body, 1, 'readme Jetpack mobile link' );
 
+	// Development happens in the fork. The fork has no translations.
+	$body = replace_regex( '/^\* Active development of this plugin is handled .*$/m', '* Active development of this plugin is handled [on GitHub](' . REPO_URL . ').', $body, 1, 'readme development link' );
+	$body = replace_regex( '/^\* Translation of the plugin into different languages .*\n/m', '', $body, 1, 'readme translation link' );
+
 	foreach ( LINKS as $old => $new ) {
 		$body = str_replace( $old, $new, $body );
 	}
 	$body = map_outside_urls( $body, 'rebrand_text' );
+	$body = replace_wordpress_in_lines( $body, false );
 
 	$header = implode(
 		"\n",
@@ -297,7 +325,8 @@ function check_leftovers() {
 
 	$leftovers = array();
 	foreach ( code_files() as $file ) {
-		$text = implode( ' ', split_urls( read_file( $file ) )['text'] );
+		// The plugin description credits WP Super Cache on purpose.
+		$text = str_replace( DESCRIPTION, '', implode( ' ', split_urls( read_file( $file ) )['text'] ) );
 		foreach ( $patterns as $name => $pattern ) {
 			if ( preg_match( $pattern, $text ) ) {
 				$leftovers[] = "$file: $name";
@@ -410,6 +439,6 @@ function write_file( $path, $contents ) {
 }
 
 function fail( $message ) {
-	fwrite( STDERR, "rebrand: $message\n" );
+	fwrite( STDERR, "rebrand: $message\nThe tree is half done. Reset it with: git restore . && git clean -fd\n" );
 	exit( 1 );
 }
