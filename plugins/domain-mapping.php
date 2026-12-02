@@ -86,22 +86,22 @@ function wp_supercache_domain_mapping_admin() {
 	?>
 	<fieldset id="<?php echo esc_attr( $id ); ?>" class="options">
 
-		<h4><?php esc_html_e( 'Domain Mapping', 'wp-super-cache' ); ?></h4>
+		<h4><?php esc_html_e( 'Domain Mapping', 'classic-cache' ); ?></h4>
 
 		<form name="wp_manager" action="" method="post">
-		<label><input type="radio" name="cache_domain_mapping" value="1" <?php checked( $cache_domain_mapping ); ?>/> <?php esc_html_e( 'Enabled', 'wp-super-cache' ); ?></label>
-		<label><input type="radio" name="cache_domain_mapping" value="0" <?php checked( ! $cache_domain_mapping ); ?>/> <?php esc_html_e( 'Disabled', 'wp-super-cache' ); ?></label>
+		<label><input type="radio" name="cache_domain_mapping" value="1" <?php checked( $cache_domain_mapping ); ?>/> <?php esc_html_e( 'Enabled', 'classic-cache' ); ?></label>
+		<label><input type="radio" name="cache_domain_mapping" value="0" <?php checked( ! $cache_domain_mapping ); ?>/> <?php esc_html_e( 'Disabled', 'classic-cache' ); ?></label>
 		<?php
-		echo '<p>' . __( 'Provides support for <a href="https://wordpress.org/plugins/wordpress-mu-domain-mapping/">Domain Mapping</a> plugin to map multiple domains to a blog.', 'wp-super-cache' ) . '</p>';
+		echo '<p>' . __( 'Provides support for <a href="https://wordpress.org/plugins/wordpress-mu-domain-mapping/">Domain Mapping</a> plugin to map multiple domains to a blog.', 'classic-cache' ) . '</p>';
 
 		if ( $changed ) {
 			echo '<p><strong>' . sprintf(
-				esc_html__( 'Domain Mapping support is now %s', 'wp-super-cache' ),
-				esc_html( $cache_domain_mapping ? __( 'enabled', 'wp-super-cache' ) : __( 'disabled', 'wp-super-cache' ) )
+				esc_html__( 'Domain Mapping support is now %s', 'classic-cache' ),
+				esc_html( $cache_domain_mapping ? __( 'enabled', 'classic-cache' ) : __( 'disabled', 'classic-cache' ) )
 			) . '</strong></p>';
 		}
 
-		echo '<div class="submit"><input class="button-primary" ' . SUBMITDISABLED . ' type="submit" value="' . esc_html__( 'Update', 'wp-super-cache' ) . '" /></div>';
+		echo '<div class="submit"><input class="button-primary" ' . SUBMITDISABLED . ' type="submit" value="' . esc_html__( 'Update', 'classic-cache' ) . '" /></div>';
 		wp_nonce_field( 'wp-cache' );
 		?>
 		</form>
@@ -115,7 +115,7 @@ function wp_supercache_domain_mapping_notice() {
 	global $cache_enabled;
 
 	if ( $cache_enabled ) {
-		echo '<div class="error"><p><strong>' . esc_html__( 'Domain Mapping plugin detected! Please go to the Supercache plugins page and enable the domain mapping helper plugin.', 'wp-super-cache' ) . '</strong></p></div>';
+		echo '<div class="error"><p><strong>' . esc_html__( 'Domain Mapping plugin detected! Please go to the Supercache plugins page and enable the domain mapping helper plugin.', 'classic-cache' ) . '</strong></p></div>';
 	}
 }
 function wp_supercache_domain_mapping_exists() {
@@ -131,7 +131,7 @@ function wp_supercache_domain_mapping_exists() {
 	}
 }
 
-if ( isset( $_GET['page'] ) && 'wpsupercache' === $_GET['page'] ) {
+if ( isset( $_GET['page'] ) && 'classic-cache' === $_GET['page'] ) {
 	add_cacheaction( 'add_cacheaction', 'wp_supercache_domain_mapping_exists' );
 }
 
@@ -139,8 +139,8 @@ function wpsc_domain_mapping_list( $list ) {
 	$list['domain_mapping'] = array(
 		'key'   => 'domain_mapping',
 		'url'   => 'https://wordpress.org/plugins/wordpress-mu-domain-mapping/',
-		'title' => esc_html__( 'Domain Mapping', 'wp-super-cache' ),
-		'desc'  => esc_html__( 'Provides support for Domain Mapping plugin to map multiple domains to a blog.', 'wp-super-cache' ),
+		'title' => esc_html__( 'Domain Mapping', 'classic-cache' ),
+		'desc'  => esc_html__( 'Provides support for Domain Mapping plugin to map multiple domains to a blog.', 'classic-cache' ),
 	);
 	return $list;
 }

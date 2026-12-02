@@ -99,7 +99,7 @@ function wp_cache_files() {
 	}
 	echo "<a name='listfiles'></a>";
 	echo '<div class="wpsc-card">';
-	echo '<fieldset class="options" id="show-this-fieldset"><h4>' . __( 'Cache Contents', 'wp-super-cache' ) . '</h4>';
+	echo '<fieldset class="options" id="show-this-fieldset"><h4>' . __( 'Cache Contents', 'classic-cache' ) . '</h4>';
 
 	$cache_stats = get_option( 'supercache_stats' );
 	if ( !is_array( $cache_stats ) || ( isset( $_GET[ 'listfiles' ] ) ) || ( $valid_nonce && array_key_exists('action', $_GET) && $_GET[ 'action' ] == 'regenerate_cache_stats' ) ) {
@@ -118,12 +118,12 @@ function wp_cache_files() {
 			$supercacheuri = wpsc_deep_replace( array( '..', '\\', 'index.php' ), preg_replace( '/[ <>\'\"\r\n\t\(\)]/', '', preg_replace("/(\?.*)?$/", '', base64_decode( $_GET[ 'uri' ] ) ) ) );
 			$supercacheuri = trailingslashit( realpath( $cache_path . 'supercache/' . $supercacheuri ) );
 			if ( wp_cache_confirm_delete( $supercacheuri ) ) {
-				printf( __( "Deleting supercache file: <strong>%s</strong><br />", 'wp-super-cache' ), $supercacheuri );
+				printf( __( "Deleting supercache file: <strong>%s</strong><br />", 'classic-cache' ), $supercacheuri );
 				wpsc_delete_files( $supercacheuri );
 				prune_super_cache( $supercacheuri . 'page', true );
 				@rmdir( $supercacheuri );
 			} else {
-				wp_die( __( 'Warning! You are not allowed to delete that file', 'wp-super-cache' ) );
+				wp_die( __( 'Warning! You are not allowed to delete that file', 'classic-cache' ) );
 			}
 		}
 		while( false !== ( $file = readdir( $handle ) ) ) {
@@ -144,7 +144,7 @@ function wp_cache_files() {
 				if ( $valid_nonce && isset( $_GET[ 'listfiles' ] ) ) {
 					$meta = json_decode( wp_cache_get_legacy_cache( $blog_cache_dir . 'meta/' . $file ), true );
 					if ( $deleteuri != '' && $meta[ 'uri' ] == $deleteuri ) {
-						printf( __( "Deleting wp-cache file: <strong>%s</strong><br />", 'wp-super-cache' ), esc_html( $deleteuri ) );
+						printf( __( "Deleting wp-cache file: <strong>%s</strong><br />", 'classic-cache' ), esc_html( $deleteuri ) );
 						@unlink( $blog_cache_dir . 'meta/' . $file );
 						@unlink( $blog_cache_dir . $file );
 						continue;
@@ -183,42 +183,42 @@ function wp_cache_files() {
 	}
 	$cache_stats = wp_cache_regenerate_cache_file_stats();
 	} else {
-		echo "<p>" . __( 'Cache stats are not automatically generated. You must click the link below to regenerate the stats on this page.', 'wp-super-cache' ) . "</p>";
-		echo "<a href='" . wp_nonce_url( add_query_arg( array( 'page' => 'wpsupercache', 'tab' => 'contents', 'action' => 'regenerate_cache_stats' ) ), 'wp-cache' ) . "'>" . __( 'Regenerate cache stats', 'wp-super-cache' ) . "</a>";
+		echo "<p>" . __( 'Cache stats are not automatically generated. You must click the link below to regenerate the stats on this page.', 'classic-cache' ) . "</p>";
+		echo "<a href='" . wp_nonce_url( add_query_arg( array( 'page' => 'classic-cache', 'tab' => 'contents', 'action' => 'regenerate_cache_stats' ) ), 'wp-cache' ) . "'>" . __( 'Regenerate cache stats', 'classic-cache' ) . "</a>";
 		if ( ! empty( $cache_stats['generated'] ) ) {
-			echo "<p>" . sprintf( __( 'Cache stats last generated: %s minutes ago.', 'wp-super-cache' ), number_format( ( time() - $cache_stats[ 'generated' ] ) / 60 ) ) . "</p>";
+			echo "<p>" . sprintf( __( 'Cache stats last generated: %s minutes ago.', 'classic-cache' ), number_format( ( time() - $cache_stats[ 'generated' ] ) / 60 ) ) . "</p>";
 		}
 		$cache_stats = get_option( 'supercache_stats' );
 	}// regerate stats cache
 
 	if ( is_array( $cache_stats ) ) {
 		$fsize = wp_cache_format_fsize( $cache_stats[ 'wpcache' ][ 'fsize' ] / 1024 );
-		echo "<p><strong>" . __( 'WP-Cache', 'wp-super-cache' ) . " ({$fsize})</strong></p>";
-		echo "<ul><li>" . sprintf( __( '%s Cached Pages', 'wp-super-cache' ), $cache_stats[ 'wpcache' ][ 'cached' ] ) . "</li>";
-		echo "<li>" . sprintf( __( '%s Expired Pages', 'wp-super-cache' ),    $cache_stats[ 'wpcache' ][ 'expired' ] ) . "</li></ul>";
+		echo "<p><strong>" . __( 'WP-Cache', 'classic-cache' ) . " ({$fsize})</strong></p>";
+		echo "<ul><li>" . sprintf( __( '%s Cached Pages', 'classic-cache' ), $cache_stats[ 'wpcache' ][ 'cached' ] ) . "</li>";
+		echo "<li>" . sprintf( __( '%s Expired Pages', 'classic-cache' ),    $cache_stats[ 'wpcache' ][ 'expired' ] ) . "</li></ul>";
 		if ( array_key_exists('fsize', (array)$cache_stats[ 'supercache' ]) )
 			$fsize = $cache_stats[ 'supercache' ][ 'fsize' ] / 1024;
 		else
 			$fsize = 0;
 		$fsize = wp_cache_format_fsize( $fsize );
-		echo "<p><strong>" . __( 'WP-Super-Cache', 'wp-super-cache' ) . " ({$fsize})</strong></p>";
-		echo "<ul><li>" . sprintf( __( '%s Cached Pages', 'wp-super-cache' ), $cache_stats[ 'supercache' ][ 'cached' ] ) . "</li>";
+		echo "<p><strong>" . __( 'WP-Super-Cache', 'classic-cache' ) . " ({$fsize})</strong></p>";
+		echo "<ul><li>" . sprintf( __( '%s Cached Pages', 'classic-cache' ), $cache_stats[ 'supercache' ][ 'cached' ] ) . "</li>";
 		if ( isset( $now ) && ! empty( $cache_stats['generated'] ) ) {
 			$age = intval( ( $now - $cache_stats['generated'] ) / 60 );
 		} else {
 			$age = 0;
 		}
-		echo "<li>" . sprintf( __( '%s Expired Pages', 'wp-super-cache' ), $cache_stats[ 'supercache' ][ 'expired' ] ) . "</li></ul>";
+		echo "<li>" . sprintf( __( '%s Expired Pages', 'classic-cache' ), $cache_stats[ 'supercache' ][ 'expired' ] ) . "</li></ul>";
 		if ( $valid_nonce && array_key_exists('listfiles', $_GET) && isset( $_GET[ 'listfiles' ] ) ) {
 			echo "<div style='padding: 10px; border: 1px solid #333; height: 400px; width: 90%; overflow: auto'>";
-			$cache_description = array( 'supercache' => __( 'WP-Super-Cached', 'wp-super-cache' ), 'wpcache' => __( 'WP-Cached', 'wp-super-cache' ) );
+			$cache_description = array( 'supercache' => __( 'Supercached', 'classic-cache' ), 'wpcache' => __( 'WP-Cached', 'classic-cache' ) );
 			foreach( $cache_stats as $type => $details ) {
 				if ( is_array( $details ) == false )
 					continue;
 				foreach( array( 'cached_list' => 'Fresh', 'expired_list' => 'Stale' ) as $list => $description ) {
 					if ( is_array( $details[ $list ] ) & !empty( $details[ $list ] ) ) {
-						echo "<h5>" . sprintf( __( '%s %s Files', 'wp-super-cache' ), $description, $cache_description[ $type ] ) . "</h5>";
-						echo "<table class='widefat'><tr><th>#</th><th>" . __( 'URI', 'wp-super-cache' ) . "</th><th>" . __( 'Files', 'wp-super-cache' ) . "</th><th>" . __( 'Age', 'wp-super-cache' ) . "</th><th>" . __( 'Delete', 'wp-super-cache' ) . "</th></tr>";
+						echo "<h5>" . sprintf( __( '%s %s Files', 'classic-cache' ), $description, $cache_description[ $type ] ) . "</h5>";
+						echo "<table class='widefat'><tr><th>#</th><th>" . __( 'URI', 'classic-cache' ) . "</th><th>" . __( 'Files', 'classic-cache' ) . "</th><th>" . __( 'Age', 'classic-cache' ) . "</th><th>" . __( 'Delete', 'classic-cache' ) . "</th></tr>";
 						$c = 1;
 						$flip = 1;
 
@@ -230,7 +230,7 @@ function wp_cache_files() {
 								$age = $d[ 'lower_age' ];
 							}
 							$bg = $flip ? 'style="background: #EAEAEA;"' : '';
-							echo "<tr $bg><td>$c</td><td> <a href='http://{$directory}'>{$directory}</a></td><td>{$d[ 'files' ]}</td><td>{$age}</td><td><a href='" . wp_nonce_url( add_query_arg( array( 'page' => 'wpsupercache', 'action' => 'deletesupercache', 'uri' => base64_encode( $directory ) ) ), 'wp-cache' ) . "#listfiles'>X</a></td></tr>\n";
+							echo "<tr $bg><td>$c</td><td> <a href='http://{$directory}'>{$directory}</a></td><td>{$d[ 'files' ]}</td><td>{$age}</td><td><a href='" . wp_nonce_url( add_query_arg( array( 'page' => 'classic-cache', 'action' => 'deletesupercache', 'uri' => base64_encode( $directory ) ) ), 'wp-cache' ) . "#listfiles'>X</a></td></tr>\n";
 							$flip = !$flip;
 							++$c;
 						}
@@ -239,16 +239,16 @@ function wp_cache_files() {
 				}
 			}
 			echo "</div>";
-			echo "<p><a href='?page=wpsupercache&tab=contents#top'>" . __( 'Hide file list', 'wp-super-cache' ) . "</a></p>";
+			echo "<p><a href='?page=classic-cache&tab=contents#top'>" . __( 'Hide file list', 'classic-cache' ) . "</a></p>";
 		} elseif ( $cache_stats[ 'supercache' ][ 'cached' ] > 500 || $cache_stats[ 'supercache' ][ 'expired' ] > 500 || $cache_stats[ 'wpcache' ][ 'cached' ] > 500 || $cache_stats[ 'wpcache' ][ 'expired' ] > 500 ) {
-			echo "<p><em>" . __( 'Too many cached files, no listing possible.', 'wp-super-cache' ) . "</em></p>";
+			echo "<p><em>" . __( 'Too many cached files, no listing possible.', 'classic-cache' ) . "</em></p>";
 		} else {
-			echo "<p><a href='" . wp_nonce_url( add_query_arg( array( 'page' => 'wpsupercache', 'listfiles' => '1' ) ), 'wp-cache' ) . "#listfiles'>" . __( 'List all cached files', 'wp-super-cache' ) . "</a></p>";
+			echo "<p><a href='" . wp_nonce_url( add_query_arg( array( 'page' => 'classic-cache', 'listfiles' => '1' ) ), 'wp-cache' ) . "#listfiles'>" . __( 'List all cached files', 'classic-cache' ) . "</a></p>";
 		}
 		if ( $cache_max_time > 0 )
-			echo "<p>" . sprintf( __( 'Expired files are files older than %s seconds. They are still used by the plugin and are deleted periodically.', 'wp-super-cache' ), $cache_max_time ) . "</p>";
+			echo "<p>" . sprintf( __( 'Expired files are files older than %s seconds. They are still used by the plugin and are deleted periodically.', 'classic-cache' ), $cache_max_time ) . "</p>";
 		if ( $wp_cache_preload_on )
-			echo "<p>" . __( 'Preload mode is enabled. Supercache files will never be expired.', 'wp-super-cache' ) . "</p>";
+			echo "<p>" . __( 'Preload mode is enabled. Supercache files will never be expired.', 'classic-cache' ) . "</p>";
 	} // cache_stats
 	wp_cache_delete_buttons();
 
@@ -258,23 +258,23 @@ function wp_cache_files() {
 
 function wp_cache_delete_buttons() {
 
-	$admin_url = admin_url( 'options-general.php?page=wpsupercache' );
+	$admin_url = admin_url( 'options-general.php?page=classic-cache' );
 
 	echo '<form name="wp_cache_content_expired" action="' . esc_url_raw( add_query_arg( 'tab', 'contents', $admin_url ) . '#listfiles' ) . '" method="post">';
 	echo '<input type="hidden" name="wp_delete_expired" />';
-	echo '<div class="submit" style="float:left"><input class="button-primary" type="submit" ' . SUBMITDISABLED . 'value="' . __( 'Delete Expired', 'wp-super-cache' ) . '" /></div>';
+	echo '<div class="submit" style="float:left"><input class="button-primary" type="submit" ' . SUBMITDISABLED . 'value="' . __( 'Delete Expired', 'classic-cache' ) . '" /></div>';
 	wp_nonce_field('wp-cache');
 	echo "</form>\n";
 
 	echo '<form name="wp_cache_content_delete" action="' . esc_url_raw( add_query_arg( 'tab', 'contents', $admin_url ) . '#listfiles' ) . '" method="post">';
 	echo '<input type="hidden" name="wp_delete_cache" />';
-	echo '<div class="submit" style="float:left;margin-left:10px"><input id="deletepost" class="button-secondary" type="submit" ' . SUBMITDISABLED . 'value="' . __( 'Delete Cache', 'wp-super-cache' ) . '" /></div>';
+	echo '<div class="submit" style="float:left;margin-left:10px"><input id="deletepost" class="button-secondary" type="submit" ' . SUBMITDISABLED . 'value="' . __( 'Delete Cache', 'classic-cache' ) . '" /></div>';
 	wp_nonce_field('wp-cache');
 	echo "</form>\n";
 	if ( is_multisite() && wpsupercache_site_admin() ) {
 		echo '<form name="wp_cache_content_delete" action="' . esc_url_raw( add_query_arg( 'tab', 'contents', $admin_url ) . '#listfiles' ) . '" method="post">';
 		echo '<input type="hidden" name="wp_delete_all_cache" />';
-		echo '<div class="submit" style="float:left;margin-left:10px"><input id="deleteallpost" class="button-secondary" type="submit" ' . SUBMITDISABLED . 'value="' . __( 'Delete Cache On All Blogs', 'wp-super-cache' ) . '" /></div>';
+		echo '<div class="submit" style="float:left;margin-left:10px"><input id="deleteallpost" class="button-secondary" type="submit" ' . SUBMITDISABLED . 'value="' . __( 'Delete Cache On All Blogs', 'classic-cache' ) . '" /></div>';
 		wp_nonce_field('wp-cache');
 		echo "</form>\n";
 	}
@@ -282,7 +282,7 @@ function wp_cache_delete_buttons() {
 
 function delete_cache_dashboard() {
 	if ( function_exists( '_deprecated_function' ) ) {
-		_deprecated_function( __FUNCTION__, 'WP Super Cache 1.6.4' );
+		_deprecated_function( __FUNCTION__, 'Classic Cache 1.6.4' );
 	}
 
 	if ( false == wpsupercache_site_admin() )
@@ -291,7 +291,7 @@ function delete_cache_dashboard() {
 	if ( function_exists('current_user_can') && !current_user_can('manage_options') )
 		return false;
 
-	echo "<li><a href='" . wp_nonce_url( 'options-general.php?page=wpsupercache&wp_delete_cache=1', 'wp-cache' ) . "' target='_blank' title='" . __( 'Delete Super Cache cached files (opens in new window)', 'wp-super-cache' ) . "'>" . __( 'Delete Cache', 'wp-super-cache' ) . "</a></li>";
+	echo "<li><a href='" . wp_nonce_url( 'options-general.php?page=classic-cache&wp_delete_cache=1', 'wp-cache' ) . "' target='_blank' title='" . __( 'Delete Super Cache cached files (opens in new window)', 'classic-cache' ) . "'>" . __( 'Delete Cache', 'classic-cache' ) . "</a></li>";
 }
 //add_action( 'dashmenu', 'delete_cache_dashboard' );
 
@@ -475,7 +475,7 @@ function wp_cache_clean_expired($file_prefix) {
 function wp_cache_catch_404() {
 	global $wp_cache_404;
 	if ( function_exists( '_deprecated_function' ) )
-		_deprecated_function( __FUNCTION__, 'WP Super Cache 1.5.6' );
+		_deprecated_function( __FUNCTION__, 'Classic Cache 1.5.6' );
 	$wp_cache_404 = false;
 	if( is_404() )
 		$wp_cache_404 = true;

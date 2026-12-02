@@ -43,7 +43,7 @@ $table_prefix = 'wptests_';
 
 define( 'WP_TESTS_DOMAIN', 'localhost' );
 define( 'WP_TESTS_EMAIL', 'admin@example.org' );
-define( 'WP_TESTS_TITLE', 'WP Super Cache Integration Tests' );
+define( 'WP_TESTS_TITLE', 'Classic Cache Integration Tests' );
 
 define( 'WP_PHP_BINARY', 'php' );
 

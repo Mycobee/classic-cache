@@ -190,7 +190,7 @@ function wp_cron_preload_cache() {
 
 				if ( ! $just_started_preloading && $wp_cache_preload_email_me ) {
 					// translators: 1: site url
-					wp_mail( get_option( 'admin_email' ), sprintf( __( '[%1$s] Cache Preload Started', 'wp-super-cache' ), home_url(), '' ), ' ' );
+					wp_mail( get_option( 'admin_email' ), sprintf( __( '[%1$s] Cache Preload Started', 'classic-cache' ), home_url(), '' ), ' ' );
 				}
 
 				$just_started_preloading = true;
@@ -216,7 +216,7 @@ function wp_cron_preload_cache() {
 				$rows = array_splice( $details, 0, WPSC_PRELOAD_POST_COUNT );
 				if ( $wp_cache_preload_email_me && $wp_cache_preload_email_volume === 'many' ) {
 					// translators: 1: Site URL, 2: Taxonomy name, 3: Number of posts done, 4: Number of posts to preload
-					wp_mail( get_option( 'admin_email' ), sprintf( __( '[%1$s] Refreshing %2$s taxonomy from %3$d to %4$d', 'wp-super-cache' ), home_url(), $taxonomy, $c, ( $c + WPSC_PRELOAD_POST_COUNT ) ), 'Refreshing: ' . print_r( $rows, 1 ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r
+					wp_mail( get_option( 'admin_email' ), sprintf( __( '[%1$s] Refreshing %2$s taxonomy from %3$d to %4$d', 'classic-cache' ), home_url(), $taxonomy, $c, ( $c + WPSC_PRELOAD_POST_COUNT ) ), 'Refreshing: ' . print_r( $rows, 1 ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r
 				}
 
 				foreach ( $rows as $url ) {
@@ -253,7 +253,7 @@ function wp_cron_preload_cache() {
 
 						if ( $wp_cache_preload_email_me ) {
 							// translators: Home URL of website
-							wp_mail( get_option( 'admin_email' ), sprintf( __( '[%1$s] Cache Preload Stopped', 'wp-super-cache' ), home_url(), '' ), ' ' );
+							wp_mail( get_option( 'admin_email' ), sprintf( __( '[%1$s] Cache Preload Stopped', 'classic-cache' ), home_url(), '' ), ' ' );
 						}
 						wpsc_update_idle_preload( time() );
 						return true;
@@ -285,7 +285,7 @@ function wp_cron_preload_cache() {
 		}
 	} elseif ( $c === 0 && $wp_cache_preload_email_me ) {
 		// translators: Home URL of website
-		wp_mail( get_option( 'admin_email' ), sprintf( __( '[%1$s] Cache Preload Started', 'wp-super-cache' ), home_url(), '' ), ' ' );
+		wp_mail( get_option( 'admin_email' ), sprintf( __( '[%1$s] Cache Preload Started', 'classic-cache' ), home_url(), '' ), ' ' );
 	}
 
 	/*
@@ -329,7 +329,7 @@ function wp_cron_preload_cache() {
 		}
 		if ( $wp_cache_preload_email_me && $wp_cache_preload_email_volume === 'many' ) {
 			/* translators: 1: home url, 2: start post id, 3: end post id */
-			wp_mail( get_option( 'admin_email' ), sprintf( __( '[%1$s] Refreshing posts from %2$d to %3$d', 'wp-super-cache' ), home_url(), $c, ( $c + WPSC_PRELOAD_POST_COUNT ) ), ' ' );
+			wp_mail( get_option( 'admin_email' ), sprintf( __( '[%1$s] Refreshing posts from %2$d to %3$d', 'classic-cache' ), home_url(), $c, ( $c + WPSC_PRELOAD_POST_COUNT ) ), ' ' );
 		}
 		$msg = '';
 		$count = $c + 1;
@@ -359,7 +359,7 @@ function wp_cron_preload_cache() {
 
 				if ( $wp_cache_preload_email_me ) {
 					// translators: Home URL of website
-					wp_mail( get_option( 'admin_email' ), sprintf( __( '[%1$s] Cache Preload Stopped', 'wp-super-cache' ), home_url(), '' ), ' ' );
+					wp_mail( get_option( 'admin_email' ), sprintf( __( '[%1$s] Cache Preload Stopped', 'classic-cache' ), home_url(), '' ), ' ' );
 				}
 
 				wpsc_update_idle_preload( time() );
@@ -375,7 +375,7 @@ function wp_cron_preload_cache() {
 
 		if ( $wp_cache_preload_email_me && ( $wp_cache_preload_email_volume === 'medium' || $wp_cache_preload_email_volume === 'many' ) ) {
 			// translators: 1: home url, 2: number of posts refreshed
-			wp_mail( get_option( 'admin_email' ), sprintf( __( '[%1$s] %2$d posts refreshed', 'wp-super-cache' ), home_url(), ( $c + WPSC_PRELOAD_POST_COUNT ) ), __( 'Refreshed the following posts:', 'wp-super-cache' ) . "\n$msg" );
+			wp_mail( get_option( 'admin_email' ), sprintf( __( '[%1$s] %2$d posts refreshed', 'classic-cache' ), home_url(), ( $c + WPSC_PRELOAD_POST_COUNT ) ), __( 'Refreshed the following posts:', 'classic-cache' ) . "\n$msg" );
 		}
 
 		wpsc_schedule_next_preload();
@@ -386,7 +386,7 @@ function wp_cron_preload_cache() {
 		wpsc_reset_preload_counter();
 		if ( (int)$wp_cache_preload_interval && defined( 'DOING_CRON' ) ) {
 			if ( $wp_cache_preload_email_me )
-				$msg = sprintf( __( 'Scheduling next preload refresh in %d minutes.', 'wp-super-cache' ), (int)$wp_cache_preload_interval );
+				$msg = sprintf( __( 'Scheduling next preload refresh in %d minutes.', 'classic-cache' ), (int)$wp_cache_preload_interval );
 			wp_cache_debug( "wp_cron_preload_cache: no more posts. scheduling next preload in $wp_cache_preload_interval minutes.", 5 );
 			wp_schedule_single_event( time() + ( (int)$wp_cache_preload_interval * 60 ), 'wp_cache_full_preload_hook' );
 		}
@@ -397,7 +397,7 @@ function wp_cron_preload_cache() {
 			$cache_max_time = 86400; // fool the GC into expiring really old files
 		}
 		if ( $wp_cache_preload_email_me )
-			wp_mail( get_option( 'admin_email' ), sprintf( __( '[%s] Cache Preload Completed', 'wp-super-cache' ), home_url() ), __( "Cleaning up old supercache files.", 'wp-super-cache' ) . "\n" . $msg );
+			wp_mail( get_option( 'admin_email' ), sprintf( __( '[%s] Cache Preload Completed', 'classic-cache' ), home_url() ), __( "Cleaning up old supercache files.", 'classic-cache' ) . "\n" . $msg );
 		if ( $cache_max_time > 0 ) { // GC is NOT disabled
 			wp_cache_debug( "wp_cron_preload_cache: clean expired cache files older than $cache_max_time seconds.", 5 );
 			wp_cache_phase2_clean_expired( $file_prefix, true ); // force cleanup of old files.
@@ -640,7 +640,7 @@ function wpsc_preload_settings() {
 		wpsc_update_idle_preload();
 		?>
 		<div class="notice notice-warning">
-			<h4><?php esc_html_e( 'Preload has been activated', 'wp-super-cache' ); ?></h4>
+			<h4><?php esc_html_e( 'Preload has been activated', 'classic-cache' ); ?></h4>
 		</div>
 		<?php
 		return;

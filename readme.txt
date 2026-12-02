@@ -1,17 +1,19 @@
-=== WP Super Cache ===
-Contributors: donncha, automattic, adnan007, dilirity, mikemayhem3030, pyronaur, thingalon
-Tags: performance, caching, wp-cache, wp-super-cache, cache
-Requires at least: 6.8
+=== Classic Cache ===
+Tags: performance, caching, cache, classicpress
 Requires PHP: 7.4
-Tested up to: 7.1
+Requires CP: 2.0
 Stable tag: 3.1.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-A very fast caching engine for WordPress that produces static html files.
+A fast static page cache for ClassicPress. A fork of WP Super Cache.
 
 ## Description ##
-This plugin generates static html files from your dynamic WordPress blog.  After a html file is generated your webserver will serve that file instead of processing the comparatively heavier and more expensive WordPress PHP scripts.
+Classic Cache is a fork of [WP Super Cache](https://github.com/Automattic/wp-super-cache) by Automattic and Donncha Ó Caoimh, made for ClassicPress.
+It removes the Jetpack and Jetpack Boost integration and promotions, and fixes ClassicPress compatibility.
+Internal names, settings and cache files are the same as in WP Super Cache.
+
+This plugin generates static html files from your dynamic ClassicPress blog.  After a html file is generated your webserver will serve that file instead of processing the comparatively heavier and more expensive ClassicPress PHP scripts.
 
 The static html files will be served to the vast majority of your users:
 
@@ -45,8 +47,7 @@ Preload as many posts as you can and enable "Preload Mode". Garbage collection o
 Even with preload mode enabled cached files will still be deleted when posts are modified or comments made.
 
 ### Development ###
-* Active development of this plugin is handled [on GitHub](https://github.com/Automattic/wp-super-cache).
-* Translation of the plugin into different languages is on the [translation page](https://translate.wordpress.org/projects/wp-plugins/wp-super-cache).
+* Active development of this plugin is handled [on GitHub](https://github.com/Mycobee/classic-cache).
 
 ### Documentation ###
 If you need more information than the following, you can have a look at [the wiki](https://github.com/Automattic/wp-super-cache/wiki) or the [Developer documentation](https://odd.blog/wp-super-cache-developers/).
@@ -69,7 +70,7 @@ The cache directory, usually wp-content/cache/ is only for temporary files. Do n
 #### CDN ####
 A Content Delivery Network (CDN) is usually a network of computers situated around the world that will serve the content of your website faster by using servers close to you. Static files like images, Javascript and CSS files can be served through these networks to speed up how fast your site loads. You can also create a "poor man's CDN" by using a sub domain of your domain to serve static files too.
 
-[OSSDL CDN off-linker](https://wordpress.org/plugins/ossdl-cdn-off-linker/) has been integrated into WP Super Cache to provide basic CDN support. It works by rewriting the URLs of files (excluding .php files) in wp-content and wp-includes on your server so they point at a different hostname. Many CDNs support [origin pull](https://www.google.com/search?hl=en&q=%22origin+pull%22). This means the CDN will download the file automatically from your server when it's first requested, and will continue to serve it for a configurable length of time before downloading it again from your server.
+[OSSDL CDN off-linker](https://wordpress.org/plugins/ossdl-cdn-off-linker/) has been integrated into Classic Cache to provide basic CDN support. It works by rewriting the URLs of files (excluding .php files) in wp-content and wp-includes on your server so they point at a different hostname. Many CDNs support [origin pull](https://www.google.com/search?hl=en&q=%22origin+pull%22). This means the CDN will download the file automatically from your server when it's first requested, and will continue to serve it for a configurable length of time before downloading it again from your server.
 
 Configure this on the "CDN" tab of the plugin settings page. This is an advanced technique and requires a basic understanding of how your webserver or CDNs work. Please be sure to clear the file cache after you configure the CDN.
 
@@ -82,14 +83,14 @@ It is now possible to hook into the caching process using the add_cacheaction() 
 Three hooks are available:
 
 1. 'wp_cache_get_cookies_values' - modify the key used by WP Cache.
-2. 'add_cacheaction' - runs in phase2. Allows a plugin to add WordPress hooks.
+2. 'add_cacheaction' - runs in phase2. Allows a plugin to add ClassicPress hooks.
 3. 'cache_admin_page' - runs in the admin page. Use it to modify that page, perhaps by adding new configuration options.
 
-There is one regular WordPress filter too. Use the "do_createsupercache" filter
+There is one regular ClassicPress filter too. Use the "do_createsupercache" filter
 to customize the checks made before caching. The filter accepts one parameter.
 The output of WP-Cache's wp_cache_get_cookies_values() function.
 
-WP Super Cache has its own plugin system, loaded before most of WordPress. Add your own plugin either by putting it in the wp-content/plugins/wp-super-cache-plugins directory, or by calling wpsc_add_plugin( $name ) with the full path to the plugin.
+Classic Cache has its own plugin system, loaded before most of ClassicPress. Add your own plugin either by putting it in the wp-content/plugins/wp-super-cache-plugins directory, or by calling wpsc_add_plugin( $name ) with the full path to the plugin.
 
 The cookies used to identify "known users" can be modified with wpsc_add_cookie( $name ) and wpsc_delete_cookie( $name ). See [plugins/searchengine.php](https://github.com/Automattic/wp-super-cache/blob/4cda5c0f2218e40e118232b5bf22d227fb3206b7/plugins/searchengine.php) as an example.
 
@@ -97,22 +98,22 @@ The cookies used to identify "known users" can be modified with wpsc_add_cookie(
 If things don't work when you installed the plugin here are a few things to check:
 
 1.  Is wp-content writable by the web server?
-2.  Is there a wp-content/wp-cache-config.php ? If not, copy the file wp-super-cache/wp-cache-config-sample.php to wp-content/wp-cache-config.php and make sure WPCACHEHOME points at the right place.
-3.  Is there a wp-content/advanced-cache.php ? If not, then you must copy wp-super-cache/advanced-cache.php into wp-content/. You must edit the file and change the path so it points at the wp-super-cache folder.
+2.  Is there a wp-content/wp-cache-config.php ? If not, copy the file classic-cache/wp-cache-config-sample.php to wp-content/wp-cache-config.php and make sure WPCACHEHOME points at the right place.
+3.  Is there a wp-content/advanced-cache.php ? If not, then you must copy classic-cache/advanced-cache.php into wp-content/. You must edit the file and change the path so it points at the classic-cache folder.
 4.  If pages are not cached at all, remove wp-content/advanced-cache.php and recreate it, following the advice above.
 5.  Make sure the following line is in wp-config.php and it is ABOVE the "require_once(ABSPATH.'wp-settings.php');" line:
 
     `define( 'WP_CACHE', true );`
-6.  Try the Settings->WP Super Cache page again and enable cache.
+6.  Try the Settings->Classic Cache page again and enable cache.
 7.  Look in wp-content/cache/supercache/. Are there directories and files there?
 8.  Anything in your php error_log?
-9.  If your browser keeps asking you to save the file after the super cache is installed you must disable Super Cache compression. Go to the Settings->WP Super Cache page and disable it there.
-10. File locking errors such as "failed to acquire key 0x152b: Permission denied in..." or "Page not cached by WP Super Cache. Could not get mutex lock." are a sign that you may have to use file locking. Edit wp-content/wp-cache-config.php and uncomment "$use_flock = true" or set $sem_id to a different value. You can also disable file locking from the Admin screen as a last resort.
+9.  If your browser keeps asking you to save the file after the super cache is installed you must disable Super Cache compression. Go to the Settings->Classic Cache page and disable it there.
+10. File locking errors such as "failed to acquire key 0x152b: Permission denied in..." or "Page not cached by Classic Cache. Could not get mutex lock." are a sign that you may have to use file locking. Edit wp-content/wp-cache-config.php and uncomment "$use_flock = true" or set $sem_id to a different value. You can also disable file locking from the Admin screen as a last resort.
 11. Make sure cache/wp_cache_mutex.lock is writable by the web server if using coarse file locking.
 12. The cache folder cannot be put on an NFS or Samba or NAS share. It has to be on a local disk. File locking and deleting expired files will not work properly unless the cache folder is on the local machine.
-13. Garbage collection of old cache files won't work if WordPress can't find wp-cron.php. Check your access_logs for wp-cron.php entries and that your hostname resolves to the external IP address other servers on the network/Internet use.
+13. Garbage collection of old cache files won't work if ClassicPress can't find wp-cron.php. Check your access_logs for wp-cron.php entries and that your hostname resolves to the external IP address other servers on the network/Internet use.
 14. If old pages are being served to your visitors via the supercache, you may be missing Apache modules (or their equivalents if you don't use Apache). 3 modules are required: mod_mime, mod_headers and mod_expires. The last two are especially important for making sure browsers load new versions of existing pages on your site.
-15. The error message, "WP Super Cache is installed but broken. The path to wp-cache-phase1.php in wp-content/advanced-cache.php must be fixed!" appears at the end of every page. Open the file wp-content/advanced-cache.php in your favourite editor. Is the path to wp-cache-phase1.php correct? This file will normally be in wp-content/plugins/wp-super-cache/. If it is not correct the caching engine will not load.
+15. The error message, "Classic Cache is installed but broken. The path to wp-cache-phase1.php in wp-content/advanced-cache.php must be fixed!" appears at the end of every page. Open the file wp-content/advanced-cache.php in your favourite editor. Is the path to wp-cache-phase1.php correct? This file will normally be in wp-content/plugins/classic-cache/. If it is not correct the caching engine will not load.
 16. Caching doesn't work. The timestamp on my blog keeps changing when I reload. Check that the path in your .htaccess rules matches where the supercache directory is. You may have to hardcode it. Try disabling supercache mode.
 17. If supercache cache files are generated but not served, check the permissions on all your wp-content/cache/supercache folders (and each of wp-content cache and supercache folders) and wp-content/cache/.htaccess. If your PHP runs as a different user to Apache and permissions are strict Apache may not be able to read the PHP generated cache files. To fix you must add the following line to your wp-config.php (Add it above the WP_CACHE define.) Then clear your cache.
 
@@ -123,21 +124,21 @@ If things don't work when you installed the plugin here are a few things to chec
 If that doesn't work, add this line to your wp-config.php:
 
 	`ini_set('zlib.output_compression', 0);`
-19. After uninstalling, your permalinks may break if you remove the WordPress mod_rewrite rules too. Regenerate those rules by visiting the Settings->Permalink page and saving that form again.
+19. After uninstalling, your permalinks may break if you remove the ClassicPress mod_rewrite rules too. Regenerate those rules by visiting the Settings->Permalink page and saving that form again.
 20. If your blog refuses to load make sure your wp-config.php is correct. Are you missing an opening or closing PHP tag?
 21. Your front page is ok but posts and pages give a 404? Go to Settings->permalinks and click "Save" once you've selected a custom permalink structure. You may need to manually update your .htaccess file.
-22. If certain characters do not appear correctly on your website your server may not be configured correctly. You need to tell visitors what character set is used. Go to Settings->Reading and copy the 'Encoding for pages and feeds' value. Edit the .htaccess file with all your Supercache and WordPress rewrite rules and add this at the top, replacing CHARSET with the copied value. (for example, 'UTF-8')
+22. If certain characters do not appear correctly on your website your server may not be configured correctly. You need to tell visitors what character set is used. Go to Settings->Reading and copy the 'Encoding for pages and feeds' value. Edit the .htaccess file with all your Supercache and ClassicPress rewrite rules and add this at the top, replacing CHARSET with the copied value. (for example, 'UTF-8')
 
 	`AddDefaultCharset CHARSET`
-23. The error message, "WP Super Cache is installed but broken. The constant WPCACHEHOME must be set in the file wp-config.php and point at the WP Super Cache plugin directory." appears at the end of every page. You can delete wp-content/advanced-cache.php and reload the plugin settings page or edit wp-config.php and look for WPCACHEHOME and make sure it points at the wp-super-cache folder. This will normally be wp-content/plugins/wp-super-cache/ but you'll likely need the full path to that file (so it's easier to let the settings page fix it). If it is not correct the caching engine will not load.
+23. The error message, "Classic Cache is installed but broken. The constant WPCACHEHOME must be set in the file wp-config.php and point at the Classic Cache plugin directory." appears at the end of every page. You can delete wp-content/advanced-cache.php and reload the plugin settings page or edit wp-config.php and look for WPCACHEHOME and make sure it points at the classic-cache folder. This will normally be wp-content/plugins/classic-cache/ but you'll likely need the full path to that file (so it's easier to let the settings page fix it). If it is not correct the caching engine will not load.
 24. If your server is running into trouble because of the number of semaphores used by the plugin it's because your users are using file locking which is not recommended (but is needed by a small number of users). You can globally disable file locking by defining the constant WPSC_DISABLE_LOCKING, or defining the constant WPSC_REMOVE_SEMAPHORE so that sem_remove() is called after every page is cached but that seems to cause problems for other processes requesting the same semaphore. Best to disable it.
-25. Set the variable $htaccess_path in wp-config.php or wp-cache-config.php to the path of your global .htaccess if the plugin is looking for that file in the wrong directory. This might happen if you have WordPress installed in an unusual way.
+25. Set the variable $htaccess_path in wp-config.php or wp-cache-config.php to the path of your global .htaccess if the plugin is looking for that file in the wrong directory. This might happen if you have ClassicPress installed in an unusual way.
 
 ## Installation ##
-Install like any other plugin, directly from your plugins page but make sure you have custom permalinks enabled. Go to the plugin settings page at Settings->WP Super Cache and enable caching.
+Install like any other plugin, directly from your plugins page but make sure you have custom permalinks enabled. Go to the plugin settings page at Settings->Classic Cache and enable caching.
 
-### How to uninstall WP Super Cache ###
-Almost all you have to do is deactivate the plugin on the plugins page. The plugin should clean up most of the files it created and modified, but it doesn't as yet remove the mod_rewrite rules from the .htaccess file. Look for the section in that file marked by SuperCache BEGIN and END tags. The plugin doesn't remove those because some people add the WordPress rules in that block too.
+### How to uninstall Classic Cache ###
+Almost all you have to do is deactivate the plugin on the plugins page. The plugin should clean up most of the files it created and modified, but it doesn't as yet remove the mod_rewrite rules from the .htaccess file. Look for the section in that file marked by SuperCache BEGIN and END tags. The plugin doesn't remove those because some people add the ClassicPress rules in that block too.
 
 To manually uninstall:
 
@@ -147,19 +148,19 @@ To manually uninstall:
 4. Remove the Super Cache mod_rewrite rules from your .htaccess file.
 5. Remove the files wp-content/advanced-cache.php and wp-content/wp-cache-config.php
 6. Remove the directory wp-content/cache/
-7. Remove the directory wp-super-cache from your plugins directory.
+7. Remove the directory classic-cache from your plugins directory.
 
 ### If all else fails and your site is broken ###
 1. Remove the WP_CACHE define from wp-config.php. It looks like `define( 'WP_CACHE', true );`
 2. Remove the rules (see above) that the plugin wrote to the .htaccess file in your root directory.
-3. Delete the wp-super-cache folder in the plugins folder.
+3. Delete the classic-cache folder in the plugins folder.
 4. Optionally delete advanced-cache.php, wp-cache-config.php and the cache folder in wp-content/.
 
 
 ## Frequently Asked Questions ##
 
 ### How do I know my blog is being cached? ###
-Go to Settings -> WP Super Cache and look for the "Cache Tester" form on the easy settings page. Click "Test Cache" and the plugin will request the front page of the site twice, comparing a timestamp on each to make sure they match.
+Go to Settings -> Classic Cache and look for the "Cache Tester" form on the easy settings page. Click "Test Cache" and the plugin will request the front page of the site twice, comparing a timestamp on each to make sure they match.
 
 If you want to do it manually, enable debugging in the plugin settings page and load the log file in a new browser tab. Then view your blog while logged in and logged out. You should see activity in the log. View the source of any page on your site. When a page is first created, you'll see the text "Dynamic page generated in XXXX seconds." and "Cached page generated by WP-Super-Cache on YYYY-MM-DD HH:MM:SS" at the end of the source code. On reload, a cached page will show the same timestamp so wait a few seconds before checking.
 If Supercaching is disabled and you have compression enabled, the text "Compression = gzip" will be added. If compression is disabled and the page is served as a static html file, the text "super cache" will be added. The only other way to check if your cached file was served by PHP script or from the static cache is by looking at the HTTP headers. PHP cached pages will have the header "WP-Super-Cache: Served supercache file from PHP". WPCache cached files will have the header, "WP-Super-Cache: Served WPCache cache file". You should also check your cache directory in wp-content/cache/supercache/hostname/ for static cache files.
@@ -181,24 +182,24 @@ No, it will do the opposite. Super Cache files are compressed and stored that wa
 ### How do I make certain parts of the page stay dynamic? ###
 Note: this functionality is disabled by default. You will have to enable it on the Advanced Settings page.
 
-There are 2 ways of doing this. You can use Javascript to draw the part of the page you want to keep dynamic. That's what Google Adsense and many widgets from external sites do and is the recommended way. Or you can use a WP Super Cache filter to do the job but you can't use mod_rewrite mode caching. You have to use the "simple" delivery method or disable supercaching.
+There are 2 ways of doing this. You can use Javascript to draw the part of the page you want to keep dynamic. That's what Google Adsense and many widgets from external sites do and is the recommended way. Or you can use a Classic Cache filter to do the job but you can't use mod_rewrite mode caching. You have to use the "simple" delivery method or disable supercaching.
 
-WP Super Cache 1.4 introduced a cacheaction filter called wpsc_cachedata. The cached page to be displayed goes through this filter and allows modification of the page. If the page contains a placeholder tag the filter can be used to replace that tag with your dynamically generated html.
-The function that hooks on to the wpsc_cachedata filter should be put in a file in the WP Super Cache plugins folder unless you use the late_init feature. An example plugin is included. Edit [dynamic-cache-test.php](http://svn.wp-plugins.org/wp-super-cache/trunk/plugins/dynamic-cache-test.php) to see the example code.
+Classic Cache 1.4 introduced a cacheaction filter called wpsc_cachedata. The cached page to be displayed goes through this filter and allows modification of the page. If the page contains a placeholder tag the filter can be used to replace that tag with your dynamically generated html.
+The function that hooks on to the wpsc_cachedata filter should be put in a file in the Classic Cache plugins folder unless you use the late_init feature. An example plugin is included. Edit [dynamic-cache-test.php](http://svn.wp-plugins.org/wp-super-cache/trunk/plugins/dynamic-cache-test.php) to see the example code.
 There are two example functions there. There's a simple function that replaces a string (or tag) you define when the cached page is served. The other example function uses an output buffer to generate the dynamic content. Due to a limitation in how PHP works the output buffer code MUST run before the wpsc_cachedata filter is hit, at least for when a page is cached. It doesn't matter when serving cached pages. See [this post](https://odd.blog/y/6j) for a more technical and longer explanation.
-To execute WordPress functions you must enable the 'Late init' feature on the advanced settings page.
+To execute ClassicPress functions you must enable the 'Late init' feature on the advanced settings page.
 
 ### How do I delay serving the cache until the "init" action fires? ###
-Cached files are served before almost all of WordPress is loaded. While that's great for performance it's a pain when you want to extend the plugin using a core part of WordPress. Enable 'Late init' mode on the Advanced settings page and cached files will be served when "init" fires. WordPress and it's plugins will be loaded now.
+Cached files are served before almost all of ClassicPress is loaded. While that's great for performance it's a pain when you want to extend the plugin using a core part of ClassicPress. Enable 'Late init' mode on the Advanced settings page and cached files will be served when "init" fires. ClassicPress and it's plugins will be loaded now.
 
 ### Why don't WP UserOnline, Popularity Contest, WP Postratings or plugin X not work or update on my blog now? ###
 This plugin caches entire pages but some plugins think they can run PHP code every time a page loads. To fix this, the plugin needs to use Javascript/AJAX methods or the wpsc_cachedata filter described in the previous answer to update or display dynamic information.
 
-### Why do my WP Super Cache plugins disappear when I upgrade the plugin? ###
-WordPress deletes the plugin folder when it updates a plugin. This is the same with WP Super Cache so any modified files in wp-super-cache/plugins/ will be deleted. You can put your custom plugins in a different directory in a number of ways. You can define the variable $wp_cache_plugins_dir in wp-config.php or wp-content/wp-cache-config.php and point it at a directory outside of the wp-super-cache folder. The plugin will look there for it's plugins. Or if you distribute a plugin that needs to load early you can use the function `wpsc_add_plugin( $filename )` to add a new plugin wherever it may be. Use `wpsc_delete_plugin( $filename )` to remove the plugin file. See [#574](https://github.com/Automattic/wp-super-cache/pull/574/) or [this post](https://odd.blog/2017/10/25/writing-wp-super-cache-plugins/) on writing WP Super Cache plugins.
+### Why do my Classic Cache plugins disappear when I upgrade the plugin? ###
+ClassicPress deletes the plugin folder when it updates a plugin. This is the same with Classic Cache so any modified files in classic-cache/plugins/ will be deleted. You can put your custom plugins in a different directory in a number of ways. You can define the variable $wp_cache_plugins_dir in wp-config.php or wp-content/wp-cache-config.php and point it at a directory outside of the classic-cache folder. The plugin will look there for it's plugins. Or if you distribute a plugin that needs to load early you can use the function `wpsc_add_plugin( $filename )` to add a new plugin wherever it may be. Use `wpsc_delete_plugin( $filename )` to remove the plugin file. See [#574](https://github.com/Automattic/wp-super-cache/pull/574/) or [this post](https://odd.blog/2017/10/25/writing-wp-super-cache-plugins/) on writing Classic Cache plugins.
 
 ### What does the Cache Rebuild feature do? ###
-When a visitor leaves a comment the cached file for that page is deleted and the next visitor recreates the cached page. A page takes time to load so what happens if it receives 100 visitors during this time? There won't be a cached page so WordPress will serve a fresh page for each user and the plugin will try to create a cached page for each of those 100 visitors causing a huge load on your server. This feature stops this happening. The cached page is not cleared when a comment is left. It is marked for rebuilding instead. The next visitor within the next 10 seconds will regenerate the cached page while the old page is served to the other 99 visitors. The page is eventually loaded by the first visitor and the cached page updated. See [this post](https://odd.blog/2009/01/23/wp-super-cache-089/) for more.
+When a visitor leaves a comment the cached file for that page is deleted and the next visitor recreates the cached page. A page takes time to load so what happens if it receives 100 visitors during this time? There won't be a cached page so ClassicPress will serve a fresh page for each user and the plugin will try to create a cached page for each of those 100 visitors causing a huge load on your server. This feature stops this happening. The cached page is not cleared when a comment is left. It is marked for rebuilding instead. The next visitor within the next 10 seconds will regenerate the cached page while the old page is served to the other 99 visitors. The page is eventually loaded by the first visitor and the cached page updated. See [this post](https://odd.blog/2009/01/23/wp-super-cache-089/) for more.
 
 ### Why doesn't the plugin cache requests by search engine bots by default? ###
 Those bots usually only visit each page once and if the page is not popular there's no point creating a cache file that will sit idle on your server. However you can allow these visits to be cached by removing the list of bots from "Rejected User Agents" on the Advanced settings page.
@@ -231,7 +232,7 @@ Load your desktop ftp client and connect to your site. Navigate to the root (or 
 Load your desktop ftp client and connect to your site. You may need to enable "Show hidden files" in the preferences of the ftp client. Navigate to the root of your site where you'll find the .htaccess file. Download that file and edit it in a text editor. Delete the lines between "# BEGIN WPSuperCache" and "# END WPSuperCache" and save the file. Now upload it, overwriting the .htaccess file on your server.
 
 ### How do I change file permissions? ###
-This [page](https://codex.wordpress.org/Changing_File_Permissions) on the WordPress Codex explains everything you need to know about file permissions on your server and various ways of changing them.
+This [page](https://codex.wordpress.org/Changing_File_Permissions) on the ClassicPress Codex explains everything you need to know about file permissions on your server and various ways of changing them.
 
 ### Why do I get load spikes when new posts are made? ###
 You may have the "clear all cached files when new posts are made" option set. Clearing those files can take time plus your visitors will now be visiting uncached pages. Are you using Google Analytics campaign tracking with utm_source in the url? Those pages aren't cached. See the question, "How should I best use the utm_source tracking tools in Google Analytics with this plugin" above for how to use them properly.
@@ -241,47 +242,19 @@ Cached pages have to be refreshed when posts are made. Perhaps your server just 
 The only real limit are limits defined by your server. For example, EXT2 and EXT3 allow a maximum of 31,999 sub directories so if you have a flat permalink structure (like /%POSTNAME%/) and more than 32,000 posts you may run into problems. Likewise, if you run a multisite network and have more than 31,999 sites (blogs) you won't be able to cache all of them. Realistically if you had that many active sites you wouldn't be running on one server.
 
 ### I can see that the www version of my site is cached separately. How do I stop that? ###
-WordPress should redirect to the canonical URL of your site but if it doesn't, add this to your .htaccess above the Supercache and WordPress rules. Change example.com to your own hostname.
+ClassicPress should redirect to the canonical URL of your site but if it doesn't, add this to your .htaccess above the Supercache and ClassicPress rules. Change example.com to your own hostname.
 `RewriteCond %{HTTP_HOST} www.example.com$ [NC]`
 `RewriteRule ^(.*)$ https://example.com/$1 [L,R=301]`
 
 ### How do I serve cached mobile pages to clients on small screens like phones and tablets? ###
 Your theme is probably responsive which means it resizes the page to suit whatever device is displaying the page. If it's not responsive, you'll have to use a separate mobile plugin to render a page formatted for those visitors. The following plugins have been tested but YMMV depending on mobile client. You'll have to enable mobile browser support as well on the Advanced settings page.
 
-* [Jetpack's Mobile Theme Module](https://wordpress.org/plugins/jetpack/)
 * [WPTouch](https://wordpress.org/plugins/wptouch/)
 * [WordPress Mobile Edition](https://wordpress.org/plugins/wordpress-mobile-edition/)
 * [WordPress Mobile Pack](https://wordpress.org/plugins/wordpress-mobile-pack/) (can't have "Don't cache pages for known users." enabled)
 
 
 == Changelog ==
-### 3.1.5 - 2026-11-02
-* Fix: requests with a malformed Host header are no longer cached or served from the cache, so they can no longer overwrite another page's cached copy.
 
-### 3.1.4 - 2026-09-30
-* Fix: the settings page no longer scrolls sideways in right-to-left languages.
-* Update the tested-up-to version to WordPress 7.1.
-
-### 3.1.3 - 2026-08-26
-* Fix: a direct page path ending in a backslash no longer breaks the cache config file.
-* Fix: sanitise the CDN URL and CNAME settings so a value containing a quote or an angle bracket can no longer break the asset URLs they are substituted into.
-* Fix: escape string settings written to the cache config file, so a value containing a quote or a backslash no longer corrupts it.
-* Fix: a cookie named "0" could make a logged-in visitor look anonymous to the cache, so their page was served to everyone.
-
-### 3.1.2 - 2026-08-19
-* Fix: stop the error log filling with path length warnings when a request URL is too long to build a cache directory from.
-* Fix: clear the cache for category, tag and archive pages whose slug contains non-ASCII characters. The delete cache button could not clear those pages either, and now can.
-* Fix: clear the cache correctly when saving a post whose slug contains non-ASCII characters.
-* Removed the Bad Behavior plugin integration. The upstream plugin is no longer maintained and a long-standing inverted guard meant the integration never actually ran.
-* Fix: ignore a post ID of 0 when clearing the cache after a post edit, which could delete the front page cache unexpectedly.
-* Split wp-cache.php into per-responsibility inc/ files (#1061) (#1065)
-* Fix: cache modern security headers, including Permissions-Policy, the Cross-Origin-Opener/Embedder/Resource-Policy family and the remaining CORS headers, so they are sent on cached responses.
-* Fix: honour quality values in the Accept header, so monitoring tools and browsers that list JSON below HTML are served the cached page instead of rebuilding it on every request.
-* Fix: hide debug HTML comments in REST and Ajax responses (#1021)
-
-### 3.1.1 - 2026-05-27
-- Security: harden supercache filename generation so request-derived data cannot escape the cache directory.
-- Fix: avoid a fatal error on PHP 8+ when closing an unopened file handle in supercache-only mode.
-- Fix: cast the blog ID in wp_cache_clear_cache() so non-integer callers no longer trigger a multisite-only function on single-site installs.
-- Fix: no longer append HTML debug comments to REST API, Ajax, JSON, WooCommerce API, and XML-RPC responses.
-- Fix: avoid a PHP warning when a comment has already been deleted before the cache-clear routine runs.
+See the [Classic Cache releases](https://github.com/Mycobee/classic-cache/releases).
+For the changes in WP Super Cache, see its [changelog](https://wordpress.org/plugins/wp-super-cache/#developers).

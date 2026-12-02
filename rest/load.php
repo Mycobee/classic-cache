@@ -16,15 +16,15 @@ class WP_Super_Cache_Router {
 	/**
 	 * Register the routes for the objects of the controller.
 	 *
-	 * GET /wp-super-cache/v1/settings
-	 * POST /wp-super-cache/v1/settings
-	 * GET /wp-super-cache/v1/stats
-	 * GET /wp-super-cache/v1/cache
-	 * POST /wp-super-cache/v1/cache
+	 * GET /classic-cache/v1/settings
+	 * POST /classic-cache/v1/settings
+	 * GET /classic-cache/v1/stats
+	 * GET /classic-cache/v1/cache
+	 * POST /classic-cache/v1/cache
 	 */
 	public static function register_routes() {
 		$version = '1';
-		$namespace = 'wp-super-cache/v' . $version;
+		$namespace = 'classic-cache/v' . $version;
 
 		$get_settings    = new WP_Super_Cache_Rest_Get_Settings();
 		$update_settings = new WP_Super_Cache_Rest_Update_Settings();

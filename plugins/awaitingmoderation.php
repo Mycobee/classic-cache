@@ -1,7 +1,7 @@
 <?php
 
 function awaitingmoderation_action( $buffer ) {
-	$buffer = str_replace( __( 'Your comment is awaiting moderation.', 'wp-super-cache' ), '', $buffer );
+	$buffer = str_replace( __( 'Your comment is awaiting moderation.', 'classic-cache' ), '', $buffer );
 	return $buffer;
 }
 
@@ -29,21 +29,21 @@ function wp_supercache_awaitingmoderation_admin() {
 	$id = 'awaitingmoderation-section';
 	?>
 		<fieldset id="<?php echo $id; ?>" class="options">
-		<h4><?php _e( 'Awaiting Moderation', 'wp-super-cache' ); ?></h4>
+		<h4><?php _e( 'Awaiting Moderation', 'classic-cache' ); ?></h4>
 		<form name="wp_manager" action="" method="post">
-		<label><input type="radio" name="cache_awaitingmoderation" value="1" <?php if ( $cache_awaitingmoderation ) { echo 'checked="checked" '; } ?>/> <?php _e( 'Enabled', 'wp-super-cache' ); ?></label>
-		<label><input type="radio" name="cache_awaitingmoderation" value="0" <?php if ( ! $cache_awaitingmoderation ) { echo 'checked="checked" '; } ?>/> <?php _e( 'Disabled', 'wp-super-cache' ); ?></label>
-		<p><?php _e( 'Enables or disables plugin to Remove the text "Your comment is awaiting moderation." when someone leaves a moderated comment.', 'wp-super-cache' ); ?></p>
+		<label><input type="radio" name="cache_awaitingmoderation" value="1" <?php if ( $cache_awaitingmoderation ) { echo 'checked="checked" '; } ?>/> <?php _e( 'Enabled', 'classic-cache' ); ?></label>
+		<label><input type="radio" name="cache_awaitingmoderation" value="0" <?php if ( ! $cache_awaitingmoderation ) { echo 'checked="checked" '; } ?>/> <?php _e( 'Disabled', 'classic-cache' ); ?></label>
+		<p><?php _e( 'Enables or disables plugin to Remove the text "Your comment is awaiting moderation." when someone leaves a moderated comment.', 'classic-cache' ); ?></p>
 		<?php
 		if ( $changed ) {
 			if ( $cache_awaitingmoderation ) {
-				$status = __( 'enabled', 'wp-super-cache' );
+				$status = __( 'enabled', 'classic-cache' );
 			} else {
-				$status = __( 'disabled', 'wp-super-cache' );
+				$status = __( 'disabled', 'classic-cache' );
 			}
-			echo '<p><strong>' . sprintf( __( 'Awaiting Moderation is now %s', 'wp-super-cache' ), $status ) . '</strong></p>';
+			echo '<p><strong>' . sprintf( __( 'Awaiting Moderation is now %s', 'classic-cache' ), $status ) . '</strong></p>';
 		}
-		echo '<div class="submit"><input class="button-primary" ' . SUBMITDISABLED . 'type="submit" value="' . __( 'Update', 'wp-super-cache' ) . '" /></div>';
+		echo '<div class="submit"><input class="button-primary" ' . SUBMITDISABLED . 'type="submit" value="' . __( 'Update', 'classic-cache' ) . '" /></div>';
 		wp_nonce_field( 'wp-cache' );
 	?>
 	</form>
@@ -56,8 +56,8 @@ function wpsc_awaiting_moderation_list( $list ) {
 	$list['awaitingmoderation'] = array(
 		'key'   => 'awaitingmoderation',
 		'url'   => '',
-		'title' => __( 'Awaiting Moderation', 'wp-super-cache' ),
-		'desc'  => __( 'Enables or disables plugin to Remove the text "Your comment is awaiting moderation." when someone leaves a moderated comment.', 'wp-super-cache' ),
+		'title' => __( 'Awaiting Moderation', 'classic-cache' ),
+		'desc'  => __( 'Enables or disables plugin to Remove the text "Your comment is awaiting moderation." when someone leaves a moderated comment.', 'classic-cache' ),
 	);
 	return $list;
 }

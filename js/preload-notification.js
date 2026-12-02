@@ -60,10 +60,10 @@ jQuery( document ).ready( function () {
 			const panel = jQuery( '<div class="notice notice-warning">' );
 
 			panel.append(
-				jQuery( '<p>' ).append( jQuery( '<b>' ).text( __( 'Preloading', 'wp-super-cache' ) ) )
+				jQuery( '<p>' ).append( jQuery( '<b>' ).text( __( 'Preloading', 'classic-cache' ) ) )
 			);
 			panel.append(
-				jQuery( '<p>' ).text( __( 'Preloading is currently running.', 'wp-super-cache' ) )
+				jQuery( '<p>' ).text( __( 'Preloading is currently running.', 'classic-cache' ) )
 			);
 
 			const ul = panel.append( jQuery( '<ul>' ) );
@@ -94,7 +94,7 @@ jQuery( document ).ready( function () {
 							/* Translators: 1: Number of days, 2: Number of hours, 3: Number of minutes, 4: Number of seconds */
 							__(
 								'<b>Next preload scheduled</b> in %1$s days, %2$s hours, %3$s minutes and %4$s seconds.',
-								'wp-super-cache'
+								'classic-cache'
 							),
 							days,
 							hours,
@@ -109,7 +109,7 @@ jQuery( document ).ready( function () {
 
 			if ( data.previous ) {
 				const p = jQuery( '<p>' );
-				p.append( jQuery( '<b>' ).text( __( 'Last preload finished:', 'wp-super-cache' ) + ' ' ) );
+				p.append( jQuery( '<b>' ).text( __( 'Last preload finished:', 'classic-cache' ) + ' ' ) );
 				p.append( jQuery( '<span>' ).text( new Date( data.previous * 1000 ).toLocaleString() ) );
 				panel.append( p );
 			}

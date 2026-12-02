@@ -11,7 +11,7 @@ function wp_super_cache_multisite_init() {
 }
 
 function wp_super_cache_blogs_col( $col ) {
-	$col['wp_super_cache'] = __( 'Cached', 'wp-super-cache' );
+	$col['wp_super_cache'] = __( 'Cached', 'classic-cache' );
 	return $col;
 }
 
@@ -34,15 +34,15 @@ function wp_super_cache_blogs_field( $name, $blog_id ) {
 	}
 
 	if ( 1 === (int) get_blog_option( $blog_id, 'wp_super_cache_disabled' ) ) {
-		echo '<a href="' . wp_nonce_url( add_query_arg( array( 'action' => 'enable_cache', 'id' => $blog_id ) ), 'wp-cache' . $blog_id ) . '">' . __( 'Enable', 'wp-super-cache' ) . '</a>';
+		echo '<a href="' . wp_nonce_url( add_query_arg( array( 'action' => 'enable_cache', 'id' => $blog_id ) ), 'wp-cache' . $blog_id ) . '">' . __( 'Enable', 'classic-cache' ) . '</a>';
 	} else {
-		echo '<a href="' . wp_nonce_url( add_query_arg( array( 'action' => 'disable_cache', 'id' => $blog_id ) ), 'wp-cache' . $blog_id ) . '">' . __( 'Disable', 'wp-super-cache' ) . '</a>';
+		echo '<a href="' . wp_nonce_url( add_query_arg( array( 'action' => 'disable_cache', 'id' => $blog_id ) ), 'wp-cache' . $blog_id ) . '">' . __( 'Disable', 'classic-cache' ) . '</a>';
 	}
 }
 
 function wp_super_cache_multisite_notice() {
-	if ( 'wpsupercache' === filter_input( INPUT_GET, 'page' ) ) {
-		echo '<div class="error"><p><strong>' . __( 'Caching has been disabled on this blog on the Network Admin Sites page.', 'wp-super-cache' ) . '</strong></p></div>';
+	if ( 'classic-cache' === filter_input( INPUT_GET, 'page' ) ) {
+		echo '<div class="error"><p><strong>' . __( 'Caching has been disabled on this blog on the Network Admin Sites page.', 'classic-cache' ) . '</strong></p></div>';
 	}
 }
 

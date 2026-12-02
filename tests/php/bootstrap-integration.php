@@ -3,7 +3,7 @@
  * Integration-tier bootstrap (local only, run via `make test-integration`).
  *
  * Loads the WordPress PHPUnit test library (shipped by wp-phpunit/wp-phpunit) and
- * the WP Super Cache procedural files under a real WordPress runtime backed by a
+ * the Classic Cache procedural files under a real WordPress runtime backed by a
  * database. Unlike the smoke tier this does NOT stub apply_filters(): WordPress
  * core is loaded first, so the real hook system is in play. Tests here may use
  * options, transients, hooks, and the filesystem against a real install.

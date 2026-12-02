@@ -1,6 +1,6 @@
 <?php
 /*
- * WP Super Cache Phase 2 file.
+ * Classic Cache Phase 2 file.
  * This file is included by the files wp-cache.php and wp-cache-phase1.php
  * It has all the code for caching and serving requests.
  */
@@ -1574,7 +1574,7 @@ if ( isset( $_GET[ "filter" ] ) ) {
 
 unset( $checks[1] ); // exclude_filter
 ?' . '>
-<h2>WP Super Cache Log Viewer</h2>
+<h2>Classic Cache Log Viewer</h2>
 <h3>Warning! Do not copy and paste this log file to a public website!</h3>
 <p>This log file contains sensitive information about your website such as cookies and directories.</p>
 <p>If you must share it please remove any cookies and remove any directories such as ' . ABSPATH . '.</p>
@@ -1776,7 +1776,7 @@ function wp_cache_replace_line( $old, $new, $my_file ) {
 	if ( file_exists( $tmp_config_filename . '.php' ) ) {
 		unlink( $tmp_config_filename . '.php' );
 		if ( file_exists( $tmp_config_filename . '.php' ) ) {
-			die( __( 'WARNING: attempt to intercept updating of config file.', 'wp-super-cache' ) );
+			die( __( 'WARNING: attempt to intercept updating of config file.', 'classic-cache' ) );
 		}
 	}
 	rename( $tmp_config_filename, $tmp_config_filename . '.php' );
@@ -1841,7 +1841,7 @@ function wpsc_shutdown_message() {
 		$did_wp_footer = true;
 		register_shutdown_function( 'wpsc_shutdown_message' );
 	} else {
-		echo PHP_EOL . '<!-- WP Super Cache: ' . esc_html( constant( 'WPSCSHUTDOWNMESSAGE' ) ) . ' -->' . PHP_EOL;
+		echo PHP_EOL . '<!-- Classic Cache: ' . esc_html( constant( 'WPSCSHUTDOWNMESSAGE' ) ) . ' -->' . PHP_EOL;
 	}
 }
 
@@ -1850,7 +1850,7 @@ function wp_cache_phase2() {
 
 	if ( $cache_enabled == false ) {
 		wp_cache_debug( 'wp_cache_phase2: Caching disabled! Exit' );
-		define( 'WPSCSHUTDOWNMESSAGE', __( 'Caching disabled. Page not cached.', 'wp-super-cache' ) );
+		define( 'WPSCSHUTDOWNMESSAGE', __( 'Caching disabled. Page not cached.', 'classic-cache' ) );
 		add_action( 'wp_footer', 'wpsc_shutdown_message' );
 		return false;
 	}
@@ -1867,7 +1867,7 @@ function wp_cache_phase2() {
 		wp_cache_debug( '* mu-plugins, and other custom code as this may interfere with caching.           *' );
 
 		if ( isset( $wp_super_cache_late_init ) && $wp_super_cache_late_init ) {
-			wp_cache_debug( '* Late init is enabled. This allows third-party code to run before WP Super Cache *' );
+			wp_cache_debug( '* Late init is enabled. This allows third-party code to run before Classic Cache *' );
 			wp_cache_debug( '* sets up an output buffer. That code may have set up the output buffer.          *' );
 		}
 		wp_cache_debug( '***********************************************************************************' );
@@ -1880,7 +1880,7 @@ function wp_cache_phase2() {
 
 	wp_cache_mutex_init();
 	if ( function_exists( 'add_action' ) && ( ! defined( 'WPLOCKDOWN' ) || constant( 'WPLOCKDOWN' ) == '0' ) ) {
-		wp_cache_debug( 'Setting up WordPress actions', 5 );
+		wp_cache_debug( 'Setting up ClassicPress actions', 5 );
 
 		add_action( 'template_redirect', 'wp_super_cache_query_vars' );
 		add_filter( 'wp_redirect_status', 'wpsc_catch_http_status_code' );
@@ -2061,7 +2061,7 @@ function wpcache_do_rebuild( $dir ) {
 }
 
 function wpcache_logged_in_message() {
-	echo '<!-- WP Super Cache did not cache this page because you are logged in and "Don\'t cache pages for logged in users" is enabled. -->';
+	echo '<!-- Classic Cache did not cache this page because you are logged in and "Don\'t cache pages for logged in users" is enabled. -->';
 }
 
 function wp_cache_user_agent_is_rejected() {
@@ -2611,7 +2611,7 @@ function wp_cache_get_ob( &$buffer ) {
 		$new_cache = false;
 		if ( isset( $GLOBALS['wp_super_cache_debug'] ) && $GLOBALS['wp_super_cache_debug'] ) {
 			wp_cache_debug( "Buffer is blank. Output buffer may have been corrupted by another plugin or this is a redirected URL. Look for text 'ob_start' in the files of your plugins directory.", 2 );
-			wp_cache_add_to_buffer( $buffer, 'Page not cached by WP Super Cache. Blank Page. Check output buffer usage by plugins.' );
+			wp_cache_add_to_buffer( $buffer, 'Page not cached by Classic Cache. Blank Page. Check output buffer usage by plugins.' );
 		}
 	}
 
@@ -2619,7 +2619,7 @@ function wp_cache_get_ob( &$buffer ) {
 		$new_cache = false;
 		if ( isset( $GLOBALS['wp_super_cache_debug'] ) && $GLOBALS['wp_super_cache_debug'] ) {
 			wp_cache_debug( '404 file not found not cached', 2 );
-			wp_cache_add_to_buffer( $buffer, 'Page not cached by WP Super Cache. 404.' );
+			wp_cache_add_to_buffer( $buffer, 'Page not cached by Classic Cache. 404.' );
 		}
 	}
 
@@ -2627,7 +2627,7 @@ function wp_cache_get_ob( &$buffer ) {
 		$new_cache = false;
 		if ( isset( $GLOBALS['wp_super_cache_debug'] ) && $GLOBALS['wp_super_cache_debug'] ) {
 			wp_cache_debug( 'No closing html tag. Not caching.', 2 );
-			wp_cache_add_to_buffer( $buffer, 'Page not cached by WP Super Cache. No closing HTML tag. Check your theme.' );
+			wp_cache_add_to_buffer( $buffer, 'Page not cached by Classic Cache. No closing HTML tag. Check your theme.' );
 		}
 	}
 
@@ -2640,7 +2640,7 @@ function wp_cache_get_ob( &$buffer ) {
 	wp_cache_add_to_buffer( $buffer, "Dynamic page generated in $duration seconds." );
 
 	if ( ! wp_cache_writers_entry() ) {
-		wp_cache_add_to_buffer( $buffer, 'Page not cached by WP Super Cache. Could not get mutex lock.' );
+		wp_cache_add_to_buffer( $buffer, 'Page not cached by Classic Cache. Could not get mutex lock.' );
 		wp_cache_debug( 'Could not get mutex lock. Not caching.', 1 );
 		return wp_cache_maybe_dynamic( $buffer );
 	}
@@ -2686,7 +2686,7 @@ function wp_cache_get_ob( &$buffer ) {
 	if ( ! $cache_enabled ) {
 		wp_cache_debug( 'Cache is not enabled. Sending buffer to browser.', 5 );
 		wp_cache_writers_exit();
-		wp_cache_add_to_buffer( $buffer, "Page not cached by WP Super Cache. Check your settings page. $cache_error" );
+		wp_cache_add_to_buffer( $buffer, "Page not cached by Classic Cache. Check your settings page. $cache_error" );
 		if ( $wp_cache_mfunc_enabled == 1 ) {
 			global $wp_super_cache_late_init;
 			if ( ! isset( $wp_super_cache_late_init ) || $wp_super_cache_late_init === 0 ) {
@@ -3486,7 +3486,7 @@ function wpsc_delete_post_archives( $post ) {
 
 function wpsc_delete_cats_tags( $post ) {
 	if ( function_exists( '_deprecated_function' ) ) {
-		_deprecated_function( __FUNCTION__, 'WP Super Cache 1.6.3', 'wpsc_delete_post_archives' );
+		_deprecated_function( __FUNCTION__, 'Classic Cache 1.6.3', 'wpsc_delete_post_archives' );
 	}
 
 	$post       = get_post( $post );
@@ -3866,21 +3866,21 @@ function wp_cache_gc_cron() {
 	if ( false === ( $num = wp_cache_phase2_clean_expired( $file_prefix ) ) ) {
 		wp_cache_debug( 'Cache Expiry cron job failed. Probably mutex locked.', 1 );
 		update_option( 'wpsupercache_gc_time', time() - ( $cache_time_interval - 10 ) ); // if GC failed then run it again in one minute
-		$msg .= __( 'Cache expiry cron job failed. Job will run again in 10 seconds.', 'wp-super-cache' ) . "\n";
+		$msg .= __( 'Cache expiry cron job failed. Job will run again in 10 seconds.', 'classic-cache' ) . "\n";
 	}
 	if ( time() - $start > 30 ) {
-		wp_cache_debug( "Cache Expiry cron job took more than 30 seconds to execute.\nYou should reduce the Expiry Time in the WP Super Cache admin page\nas you probably have more cache files than your server can handle efficiently.", 1 );
-		$msg .= __( 'Cache expiry cron job took more than 30 seconds. You should probably run the garbage collector more often.', 'wp-super-cache' ) . "\n";
+		wp_cache_debug( "Cache Expiry cron job took more than 30 seconds to execute.\nYou should reduce the Expiry Time in the Classic Cache admin page\nas you probably have more cache files than your server can handle efficiently.", 1 );
+		$msg .= __( 'Cache expiry cron job took more than 30 seconds. You should probably run the garbage collector more often.', 'classic-cache' ) . "\n";
 	}
 
 	if ( $cache_gc_email_me ) {
 		if ( $msg != '' ) {
-			$msg = "The following warnings were generated by the WP Super Cache Garbage Collector:\n" . $msg;
+			$msg = "The following warnings were generated by the Classic Cache Garbage Collector:\n" . $msg;
 		}
 
-		$msg = "Hi,\n\nThe WP Super Cache Garbage Collector has now run, deleting " . (int) $num . " files and directories.\nIf you want to switch off these emails please see the WP Super Cache Advanced Settings\npage on your blog.\n\n{$msg}\nRegards,\nThe Garbage Collector.";
+		$msg = "Hi,\n\nThe Classic Cache Garbage Collector has now run, deleting " . (int) $num . " files and directories.\nIf you want to switch off these emails please see the Classic Cache Advanced Settings\npage on your blog.\n\n{$msg}\nRegards,\nThe Garbage Collector.";
 
-		wp_mail( get_option( 'admin_email' ), sprintf( __( '[%1$s] WP Super Cache GC Report', 'wp-super-cache' ), home_url() ), $msg );
+		wp_mail( get_option( 'admin_email' ), sprintf( __( '[%1$s] Classic Cache GC Report', 'classic-cache' ), home_url() ), $msg );
 	}
 	@unlink( $gc_flag );
 	wp_cache_debug( 'GC completed. GC flag deleted.', 5 );

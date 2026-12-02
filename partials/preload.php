@@ -5,7 +5,7 @@ global $wp_cache_preload_posts;
 echo '<a name="preload"></a>';
 if ( ! $cache_enabled || ! $super_cache_enabled || true === defined( 'DISABLESUPERCACHEPRELOADING' ) ) {
 	wp_admin_notice(
-		esc_html__( 'Preloading of cache disabled. Please make sure simple or expert mode is enabled or talk to your host administrator.', 'wp-super-cache' ),
+		esc_html__( 'Preloading of cache disabled. Please make sure simple or expert mode is enabled or talk to your host administrator.', 'classic-cache' ),
 		array(
 			'type' => 'warning',
 		)
@@ -18,15 +18,15 @@ $count = wpsc_post_count();
 $min_refresh_interval = wpsc_get_minimum_preload_interval();
 
 echo '<div class="wpsc-card">';
-echo '<p>' . __( 'This will cache every published post and page on your site. It will create supercache static files so unknown visitors (including bots) will hit a cached page. This will probably help your Google ranking as they are using speed as a metric when judging websites now.', 'wp-super-cache' ) . '</p>';
-echo '<p>' . __( 'Preloading creates lots of files however. Caching is done from the newest post to the oldest so please consider only caching the newest if you have lots (10,000+) of posts. This is especially important on shared hosting.', 'wp-super-cache' ) . '</p>';
-echo '<p>' . __( 'In &#8217;Preload Mode&#8217; regular garbage collection will be disabled so that old cache files are not deleted. This is a recommended setting when the cache is preloaded.', 'wp-super-cache' ) . '</p>';
+echo '<p>' . __( 'This will cache every published post and page on your site. It will create supercache static files so unknown visitors (including bots) will hit a cached page. This will probably help your Google ranking as they are using speed as a metric when judging websites now.', 'classic-cache' ) . '</p>';
+echo '<p>' . __( 'Preloading creates lots of files however. Caching is done from the newest post to the oldest so please consider only caching the newest if you have lots (10,000+) of posts. This is especially important on shared hosting.', 'classic-cache' ) . '</p>';
+echo '<p>' . __( 'In &#8217;Preload Mode&#8217; regular garbage collection will be disabled so that old cache files are not deleted. This is a recommended setting when the cache is preloaded.', 'classic-cache' ) . '</p>';
 echo '<form name="cache_filler" action="' . esc_url_raw( add_query_arg( 'tab', 'preload', $admin_url ) ) . '" method="POST">';
 echo '<input type="hidden" name="action" value="preload" />';
 echo '<input type="hidden" name="page" value="wpsupercache" />';
 echo '</div>';
 echo '<div class="wpsc-card">';
-echo '<p>' . sprintf( __( 'Refresh preloaded cache files every %s minutes. (0 to disable, minimum %d minutes.)', 'wp-super-cache' ), "<input type='text' size=4 name='wp_cache_preload_interval' value='" . (int) $wp_cache_preload_interval . "' />", $min_refresh_interval ) . '</p>';
+echo '<p>' . sprintf( __( 'Refresh preloaded cache files every %s minutes. (0 to disable, minimum %d minutes.)', 'classic-cache' ), "<input type='text' size=4 name='wp_cache_preload_interval' value='" . (int) $wp_cache_preload_interval . "' />", $min_refresh_interval ) . '</p>';
 if ( $count > 100 ) {
 	$step = (int)( $count / 10 );
 
@@ -39,7 +39,7 @@ if ( $count > 100 ) {
 		$checked = ' ';
 		$best = $wp_cache_preload_posts;
 	}
-	$select .= "{$checked}>" . __( 'all', 'wp-super-cache' ) . "</option>";
+	$select .= "{$checked}>" . __( 'all', 'classic-cache' ) . "</option>";
 
 	$options = array();
 	for( $c = $step; $c < $count; $c += $step ) {
@@ -61,27 +61,27 @@ if ( $count > 100 ) {
 		$checked = 'selected=1 ';
 	$select .= "<option value='$count'{$checked}>$count</option>";
 	$select .= "</select>";
-	echo '<p>' . sprintf( __( 'Preload %s posts.', 'wp-super-cache' ), $select ) . '</p>';
+	echo '<p>' . sprintf( __( 'Preload %s posts.', 'classic-cache' ), $select ) . '</p>';
 } else {
 	echo '<input type="hidden" name="wp_cache_preload_posts" value="' . $count . '" />';
 }
 
 echo '<input type="checkbox" name="wp_cache_preload_on" value="1" ';
 echo $wp_cache_preload_on == 1 ? 'checked=1' : '';
-echo ' /> ' . __( 'Preload mode (garbage collection disabled. Recommended.)', 'wp-super-cache' ) . '<br />';
+echo ' /> ' . __( 'Preload mode (garbage collection disabled. Recommended.)', 'classic-cache' ) . '<br />';
 echo '<input type="checkbox" name="wp_cache_preload_taxonomies" value="1" ';
 echo $wp_cache_preload_taxonomies == 1 ? 'checked=1' : '';
-echo ' /> ' . __( 'Preload tags, categories and other taxonomies.', 'wp-super-cache' ) . '<br />';
-echo __( 'Send me status emails when files are refreshed.', 'wp-super-cache' ) . '<br />';
+echo ' /> ' . __( 'Preload tags, categories and other taxonomies.', 'classic-cache' ) . '<br />';
+echo __( 'Send me status emails when files are refreshed.', 'classic-cache' ) . '<br />';
 if ( !isset( $wp_cache_preload_email_volume ) )
 	$wp_cache_preload_email_volume = 'none';
 echo '<select type="select" name="wp_cache_preload_email_volume">';
-echo '<option value="none" ' . selected( 'none', $wp_cache_preload_email_volume ) . '>' . esc_html__( 'No Emails', 'wp-super-cache' ) . '</option>';
+echo '<option value="none" ' . selected( 'none', $wp_cache_preload_email_volume ) . '>' . esc_html__( 'No Emails', 'classic-cache' ) . '</option>';
 // translators: %d is the number of posts
-echo '<option value="many" ' . selected( 'many', $wp_cache_preload_email_volume ) . '>' . esc_html( sprintf( __( 'Many emails, 2 emails per %d posts.', 'wp-super-cache' ), WPSC_PRELOAD_POST_COUNT ) ) . '</option>';
+echo '<option value="many" ' . selected( 'many', $wp_cache_preload_email_volume ) . '>' . esc_html( sprintf( __( 'Many emails, 2 emails per %d posts.', 'classic-cache' ), WPSC_PRELOAD_POST_COUNT ) ) . '</option>';
 // translators: %d is the number of posts
-echo '<option value="medium" ' . selected( 'medium', $wp_cache_preload_email_volume ) . '>' . esc_html( sprintf( __( 'Medium, 1 email per %d posts.', 'wp-super-cache' ), WPSC_PRELOAD_POST_COUNT ) ) . '</option>';
-echo '<option value="less" ' . selected( 'less', $wp_cache_preload_email_volume ) . '>' . esc_html__( 'Less emails, 1 at the start and 1 at the end of preloading all posts.', 'wp-super-cache' ) . '</option>';
+echo '<option value="medium" ' . selected( 'medium', $wp_cache_preload_email_volume ) . '>' . esc_html( sprintf( __( 'Medium, 1 email per %d posts.', 'classic-cache' ), WPSC_PRELOAD_POST_COUNT ) ) . '</option>';
+echo '<option value="less" ' . selected( 'less', $wp_cache_preload_email_volume ) . '>' . esc_html__( 'Less emails, 1 at the start and 1 at the end of preloading all posts.', 'classic-cache' ) . '</option>';
 echo "</select>";
 
 if (
@@ -91,7 +91,7 @@ if (
 ) {
 	$currently_preloading = true;
 }
-echo '<div class="submit"><input class="button-primary" type="submit" name="preload" value="' . __( 'Save Settings', 'wp-super-cache' ) . '" />';
+echo '<div class="submit"><input class="button-primary" type="submit" name="preload" value="' . __( 'Save Settings', 'classic-cache' ) . '" />';
 echo '</div>';
 wp_nonce_field( 'wp-cache' );
 echo '</form>';
@@ -100,9 +100,9 @@ echo '<input type="hidden" name="action" value="preload" />';
 echo '<input type="hidden" name="page" value="wpsupercache" />';
 echo '<div class="submit">';
 if ( false == $currently_preloading ) {
-	echo '<input class="button-primary" type="submit" name="preload_now" value="' . __( 'Preload Cache Now', 'wp-super-cache' ) . '" />';
+	echo '<input class="button-primary" type="submit" name="preload_now" value="' . __( 'Preload Cache Now', 'classic-cache' ) . '" />';
 } else {
-	echo '<input class="button-primary" type="submit" name="preload_off" value="' . __( 'Cancel Cache Preload', 'wp-super-cache' ) . '" />';
+	echo '<input class="button-primary" type="submit" name="preload_off" value="' . __( 'Cancel Cache Preload', 'classic-cache' ) . '" />';
 }
 echo '</div>';
 wp_nonce_field( 'wp-cache' );

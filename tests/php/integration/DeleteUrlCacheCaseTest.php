@@ -371,7 +371,7 @@ class DeleteUrlCacheCaseTest extends WP_UnitTestCase {
 		$host   = (string) wp_parse_url( home_url(), PHP_URL_HOST );
 		$path   = (string) wp_parse_url( $term_url, PHP_URL_PATH );
 
-		$request = new WP_REST_Request( 'POST', '/wp-super-cache/v1/cache' );
+		$request = new WP_REST_Request( 'POST', '/classic-cache/v1/cache' );
 		$request->set_header( 'Content-Type', 'application/json' );
 		$request->set_body( wp_json_encode( array( 'url' => $host . $path ) ) );
 
@@ -393,7 +393,7 @@ class DeleteUrlCacheCaseTest extends WP_UnitTestCase {
 		$controller = new WP_Super_Cache_Rest_Delete_Cache();
 
 		foreach ( array( '/blog/<script>/', array( 'x' ), "/blog/x\n" ) as $bad_url ) {
-			$request = new WP_REST_Request( 'POST', '/wp-super-cache/v1/cache' );
+			$request = new WP_REST_Request( 'POST', '/classic-cache/v1/cache' );
 			$request->set_header( 'Content-Type', 'application/json' );
 			$request->set_body( wp_json_encode( array( 'url' => $bad_url ) ) );
 

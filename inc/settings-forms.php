@@ -11,7 +11,7 @@
  */
 
 function wpsc_restore_settings() {
-	$admin_url = admin_url( 'options-general.php?page=wpsupercache' );
+	$admin_url = admin_url( 'options-general.php?page=classic-cache' );
 	wpsc_render_partial(
 		'restore',
 		compact( 'admin_url' )
@@ -110,7 +110,7 @@ function wpsc_update_direct_pages() {
 		$page = str_replace( '..', '', preg_replace('/[ <>\'\"\r\n\t\(\)]/', '', $_POST['deletepage'] ) ) . '/';
 		$pagefile = realpath( ABSPATH . $page . 'index.html' );
 		if ( substr( $pagefile, 0, strlen( ABSPATH ) ) != ABSPATH || false == wp_cache_confirm_delete( ABSPATH . $page ) ) {
-			die( __( 'Cannot delete directory', 'wp-super-cache' ) );
+			die( __( 'Cannot delete directory', 'classic-cache' ) );
 		}
 		$firstfolder = explode( '/', $page );
 		$firstfolder = ABSPATH . $firstfolder[1];
@@ -128,7 +128,7 @@ function wpsc_update_direct_pages() {
 function wpsc_lockdown() {
 	global $cached_direct_pages, $cache_enabled, $super_cache_enabled;
 
-	$admin_url = admin_url( 'options-general.php?page=wpsupercache' );
+	$admin_url = admin_url( 'options-general.php?page=classic-cache' );
 	$wp_lock_down = wp_update_lock_down();
 
 	wpsc_render_partial(
@@ -241,7 +241,7 @@ function wp_cache_update_rejected_ua() {
 function wpsc_edit_rejected_ua() {
 	global $cache_rejected_user_agent;
 
-	$admin_url = admin_url( 'options-general.php?page=wpsupercache' );
+	$admin_url = admin_url( 'options-general.php?page=classic-cache' );
 	wp_cache_update_rejected_ua();
 	wpsc_render_partial(
 		'rejected_user_agents',
@@ -279,7 +279,7 @@ function wpsc_update_tracking_parameters() {
 function wpsc_edit_tracking_parameters() {
 	global $wpsc_tracking_parameters, $wpsc_ignore_tracking_parameters;
 
-	$admin_url = admin_url( 'options-general.php?page=wpsupercache' );
+	$admin_url = admin_url( 'options-general.php?page=classic-cache' );
 	wpsc_update_tracking_parameters();
 
 	if ( ! isset( $wpsc_tracking_parameters ) ) {

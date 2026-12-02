@@ -14,16 +14,16 @@
 
 function get_wpcachehome() {
 	if ( function_exists( '_deprecated_function' ) ) {
-		_deprecated_function( __FUNCTION__, 'WP Super Cache 1.6.5' );
+		_deprecated_function( __FUNCTION__, 'Classic Cache 1.6.5' );
 	}
 
 	if ( ! defined( 'WPCACHEHOME' ) ) {
 		if ( is_file( dirname( __DIR__ ) . '/wp-cache-config-sample.php' ) ) {
 			define( 'WPCACHEHOME', trailingslashit( dirname( __DIR__ ) ) );
-		} elseif ( is_file( dirname( __DIR__ ) . '/wp-super-cache/wp-cache-config-sample.php' ) ) {
-			define( 'WPCACHEHOME', dirname( __DIR__ ) . '/wp-super-cache/' );
+		} elseif ( is_file( dirname( __DIR__ ) . '/classic-cache/wp-cache-config-sample.php' ) ) {
+			define( 'WPCACHEHOME', dirname( __DIR__ ) . '/classic-cache/' );
 		} else {
-			die( sprintf( esc_html__( 'Please create %s/wp-cache-config.php from wp-super-cache/wp-cache-config-sample.php', 'wp-super-cache' ), esc_attr( WPCACHECONFIGPATH ) ) );
+			die( sprintf( esc_html__( 'Please create %s/wp-cache-config.php from classic-cache/wp-cache-config-sample.php', 'classic-cache' ), esc_attr( WPCACHECONFIGPATH ) ) );
 		}
 	}
 }
@@ -232,7 +232,7 @@ function wp_cache_is_enabled() {
 	global $wp_cache_config_file;
 
 	if ( get_option( 'gzipcompression' ) ) {
-		echo '<strong>' . __( 'Warning', 'wp-super-cache' ) . '</strong>: ' . __( 'GZIP compression is enabled in WordPress, wp-cache will be bypassed until you disable gzip compression.', 'wp-super-cache' );
+		echo '<strong>' . __( 'Warning', 'classic-cache' ) . '</strong>: ' . __( 'GZIP compression is enabled in ClassicPress, wp-cache will be bypassed until you disable gzip compression.', 'classic-cache' );
 		return false;
 	}
 
@@ -356,12 +356,12 @@ function wp_cache_verify_cache_dir() {
 	$dir = dirname($cache_path);
 	if ( !file_exists($cache_path) ) {
 		if ( !is_writeable_ACLSafe( $dir ) || !($dir = mkdir( $cache_path ) ) ) {
-				echo "<strong>" . __( 'Error', 'wp-super-cache' ) . ":</strong> " . sprintf( __( 'Your cache directory (<strong>%1$s</strong>) did not exist and couldn&#8217;t be created by the web server. Check %1$s permissions.', 'wp-super-cache' ), $dir );
+				echo "<strong>" . __( 'Error', 'classic-cache' ) . ":</strong> " . sprintf( __( 'Your cache directory (<strong>%1$s</strong>) did not exist and couldn&#8217;t be created by the web server. Check %1$s permissions.', 'classic-cache' ), $dir );
 				return false;
 		}
 	}
 	if ( !is_writeable_ACLSafe($cache_path)) {
-		echo "<strong>" . __( 'Error', 'wp-super-cache' ) . ":</strong> " . sprintf( __( 'Your cache directory (<strong>%1$s</strong>) or <strong>%2$s</strong> need to be writable for this plugin to work. Double-check it.', 'wp-super-cache' ), $cache_path, $dir );
+		echo "<strong>" . __( 'Error', 'classic-cache' ) . ":</strong> " . sprintf( __( 'Your cache directory (<strong>%1$s</strong>) or <strong>%2$s</strong> need to be writable for this plugin to work. Double-check it.', 'classic-cache' ), $cache_path, $dir );
 		return false;
 	}
 
@@ -395,26 +395,26 @@ function wp_cache_verify_config_file() {
 			if( is_writeable_ACLSafe( $wp_cache_config_file ) ) {
 				@unlink( $wp_cache_config_file );
 			} else {
-				echo "<strong>" . __( 'Error', 'wp-super-cache' ) . ":</strong> " . sprintf( __( 'Your WP-Cache config file (<strong>%s</strong>) is out of date and not writable by the Web server. Please delete it and refresh this page.', 'wp-super-cache' ), $wp_cache_config_file );
+				echo "<strong>" . __( 'Error', 'classic-cache' ) . ":</strong> " . sprintf( __( 'Your Classic Cache config file (<strong>%s</strong>) is out of date and not writable by the Web server. Please delete it and refresh this page.', 'classic-cache' ), $wp_cache_config_file );
 				return false;
 			}
 		}
 	} elseif( !is_writeable_ACLSafe($dir)) {
-		echo "<strong>" . __( 'Error', 'wp-super-cache' ) . ":</strong> " . sprintf( __( 'Configuration file missing and %1$s  directory (<strong>%2$s</strong>) is not writable by the web server. Check its permissions.', 'wp-super-cache' ), WP_CONTENT_DIR, $dir );
+		echo "<strong>" . __( 'Error', 'classic-cache' ) . ":</strong> " . sprintf( __( 'Configuration file missing and %1$s  directory (<strong>%2$s</strong>) is not writable by the web server. Check its permissions.', 'classic-cache' ), WP_CONTENT_DIR, $dir );
 		return false;
 	}
 
 	if ( !file_exists($wp_cache_config_file) ) {
 		if ( !file_exists($wp_cache_config_file_sample) ) {
-			echo "<strong>" . __( 'Error', 'wp-super-cache' ) . ":</strong> " . sprintf( __( 'Sample WP-Cache config file (<strong>%s</strong>) does not exist. Verify your installation.', 'wp-super-cache' ), $wp_cache_config_file_sample );
+			echo "<strong>" . __( 'Error', 'classic-cache' ) . ":</strong> " . sprintf( __( 'Sample Classic Cache config file (<strong>%s</strong>) does not exist. Verify your installation.', 'classic-cache' ), $wp_cache_config_file_sample );
 			return false;
 		}
 		copy($wp_cache_config_file_sample, $wp_cache_config_file);
 		$dir = str_replace( str_replace( '\\', '/', WP_CONTENT_DIR ), '', str_replace( '\\', '/', dirname( __DIR__ ) ) );
 		if ( is_file( dirname( __DIR__ ) . '/wp-cache-config-sample.php' ) ) {
 			wp_cache_replace_line('define\(\ \'WPCACHEHOME', "\tdefine( 'WPCACHEHOME', WP_CONTENT_DIR . \"{$dir}/\" );", $wp_cache_config_file);
-		} elseif ( is_file( dirname( __DIR__ ) . '/wp-super-cache/wp-cache-config-sample.php' ) ) {
-			wp_cache_replace_line('define\(\ \'WPCACHEHOME', "\tdefine( 'WPCACHEHOME', WP_CONTENT_DIR . \"{$dir}/wp-super-cache/\" );", $wp_cache_config_file);
+		} elseif ( is_file( dirname( __DIR__ ) . '/classic-cache/wp-cache-config-sample.php' ) ) {
+			wp_cache_replace_line('define\(\ \'WPCACHEHOME', "\tdefine( 'WPCACHEHOME', WP_CONTENT_DIR . \"{$dir}/classic-cache/\" );", $wp_cache_config_file);
 		}
 		$new = true;
 	}
@@ -444,7 +444,7 @@ function wp_cache_create_advanced_cache() {
 	$line = 'define( \'WPCACHEHOME\', \'' . dirname( __DIR__ ) . '/\' );';
 
 	if ( ! apply_filters( 'wpsc_enable_wp_config_edit', true ) ) {
-		echo '<div class="notice notice-error"><h4>' . __( 'Warning', 'wp-super-cache' ) . "! " . sprintf( __( 'Not allowed to edit %s per configuration.', 'wp-super-cache' ), $global_config_file ) . "</h4></div>";
+		echo '<div class="notice notice-error"><h4>' . __( 'Warning', 'classic-cache' ) . "! " . sprintf( __( 'Not allowed to edit %s per configuration.', 'classic-cache' ), $global_config_file ) . "</h4></div>";
 		return false;
 	}
 
@@ -465,7 +465,7 @@ function wp_cache_create_advanced_cache() {
 			! is_writeable_ACLSafe( $global_config_file ) ||
 			! wp_cache_replace_line( 'define *\( *\'WPCACHEHOME\'', $line, $global_config_file )
 		) {
-			echo '<div class="notice notice-error"><h4>' . __( 'Warning', 'wp-super-cache' ) . "! <em>" . sprintf( __( 'Could not update %s!</em> WPCACHEHOME must be set in config file.', 'wp-super-cache' ), $global_config_file ) . "</h4></div>";
+			echo '<div class="notice notice-error"><h4>' . __( 'Warning', 'classic-cache' ) . "! <em>" . sprintf( __( 'Could not update %s!</em> WPCACHEHOME must be set in config file.', 'classic-cache' ), $global_config_file ) . "</h4></div>";
 			return false;
 		}
 	}
@@ -537,31 +537,31 @@ function wpsc_check_advanced_cache() {
 
 	if ( false == $ret ) {
 		if ( $other_advanced_cache ) {
-			echo '<div style="width: 50%" class="notice notice-error"><h2>' . __( 'Warning! You may not be allowed to use this plugin on your site.', 'wp-super-cache' ) . "</h2>";
+			echo '<div style="width: 50%" class="notice notice-error"><h2>' . __( 'Warning! You may not be allowed to use this plugin on your site.', 'classic-cache' ) . "</h2>";
 			echo '<p>' .
 				sprintf(
-					__( 'The file %s was created by another plugin or by your system administrator. Please examine the file carefully by FTP or SSH and consult your hosting documentation. ', 'wp-super-cache' ),
+					__( 'The file %s was created by another plugin or by your system administrator. Please examine the file carefully by FTP or SSH and consult your hosting documentation. ', 'classic-cache' ),
 					$wpsc_advanced_cache_filename
 				) .
 				'</p>';
 			echo '<p>' .
-				__( 'If it was created by another caching plugin please uninstall that plugin first before activating WP Super Cache. If the file is not removed by that action you should delete the file manually.', 'wp-super-cache' ),
+				__( 'If it was created by another caching plugin please uninstall that plugin first before activating Classic Cache. If the file is not removed by that action you should delete the file manually.', 'classic-cache' ),
 				'</p>';
 			echo '<p><strong>' .
-				__( 'If you need support for this problem contact your hosting provider.', 'wp-super-cache' ),
+				__( 'If you need support for this problem contact your hosting provider.', 'classic-cache' ),
 				'</strong></p>';
 			echo '</div>';
 		} elseif ( ! is_writeable_ACLSafe( $wpsc_advanced_cache_filename ) ) {
-			echo '<div class="notice notice-error"><h2>' . __( 'Warning', 'wp-super-cache' ) . "! <em>" . sprintf( __( '%s/advanced-cache.php</em> cannot be updated.', 'wp-super-cache' ), WP_CONTENT_DIR ) . "</h2>";
+			echo '<div class="notice notice-error"><h2>' . __( 'Warning', 'classic-cache' ) . "! <em>" . sprintf( __( '%s/advanced-cache.php</em> cannot be updated.', 'classic-cache' ), WP_CONTENT_DIR ) . "</h2>";
 			echo '<ol>';
 			echo "<li>" .
 				sprintf(
-					__( 'Make %1$s writable using the chmod command through your ftp or server software. (<em>chmod 777 %1$s</em>) and refresh this page. This is only a temporary measure and you&#8217;ll have to make it read only afterwards again. (Change 777 to 755 in the previous command)', 'wp-super-cache' ),
+					__( 'Make %1$s writable using the chmod command through your ftp or server software. (<em>chmod 777 %1$s</em>) and refresh this page. This is only a temporary measure and you&#8217;ll have to make it read only afterwards again. (Change 777 to 755 in the previous command)', 'classic-cache' ),
 					WP_CONTENT_DIR
 				) .
 				"</li>";
-			echo "<li>" . sprintf( __( 'Refresh this page to update <em>%s/advanced-cache.php</em>', 'wp-super-cache' ), WP_CONTENT_DIR ) . "</li></ol>";
-			echo sprintf( __( 'If that doesn&#8217;t work, make sure the file <em>%s/advanced-cache.php</em> doesn&#8217;t exist:', 'wp-super-cache' ), WP_CONTENT_DIR ) . "<ol>";
+			echo "<li>" . sprintf( __( 'Refresh this page to update <em>%s/advanced-cache.php</em>', 'classic-cache' ), WP_CONTENT_DIR ) . "</li></ol>";
+			echo sprintf( __( 'If that doesn&#8217;t work, make sure the file <em>%s/advanced-cache.php</em> doesn&#8217;t exist:', 'classic-cache' ), WP_CONTENT_DIR ) . "<ol>";
 			echo "</ol>";
 			echo '</div>';
 		}
@@ -586,8 +586,8 @@ function wp_cache_check_global_config() {
 	if ( preg_match( '#^\s*(define\s*\(\s*[\'"]WP_CACHE[\'"]|const\s+WP_CACHE\s*=)#m', file_get_contents( $global_config_file ) ) === 1 ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 		if ( defined( 'WP_CACHE' ) && ! constant( 'WP_CACHE' ) ) {
 			?>
-			<div class="notice notice-error"><h4><?php esc_html_e( 'WP_CACHE constant set to false', 'wp-super-cache' ); ?></h4>
-			<p><?php esc_html_e( 'The WP_CACHE constant is used by WordPress to load the code that serves cached pages. Unfortunately, it is set to false. Please edit your wp-config.php and add or edit the following line above the final require_once command:', 'wp-super-cache' ); ?></p>
+			<div class="notice notice-error"><h4><?php esc_html_e( 'WP_CACHE constant set to false', 'classic-cache' ); ?></h4>
+			<p><?php esc_html_e( 'The WP_CACHE constant is used by ClassicPress to load the code that serves cached pages. Unfortunately, it is set to false. Please edit your wp-config.php and add or edit the following line above the final require_once command:', 'classic-cache' ); ?></p>
 			<p><code>define('WP_CACHE', true);</code></p></div>
 			<?php
 			return false;
@@ -602,14 +602,14 @@ function wp_cache_check_global_config() {
 		! wp_cache_replace_line( 'define *\( *\'WP_CACHE\'', $line, $global_config_file )
 	) {
 		if ( defined( 'WP_CACHE' ) && constant( 'WP_CACHE' ) == false ) {
-			echo '<div class="notice notice-error">' . __( "<h4>WP_CACHE constant set to false</h4><p>The WP_CACHE constant is used by WordPress to load the code that serves cached pages. Unfortunately, it is set to false. Please edit your wp-config.php and add or edit the following line above the final require_once command:<br /><br /><code>define('WP_CACHE', true);</code></p>", 'wp-super-cache' ) . "</div>";
+			echo '<div class="notice notice-error">' . __( "<h4>WP_CACHE constant set to false</h4><p>The WP_CACHE constant is used by ClassicPress to load the code that serves cached pages. Unfortunately, it is set to false. Please edit your wp-config.php and add or edit the following line above the final require_once command:<br /><br /><code>define('WP_CACHE', true);</code></p>", 'classic-cache' ) . "</div>";
 		} else {
-			echo '<div class="notice notice-error"><p>' . __( "<strong>Error: WP_CACHE is not enabled</strong> in your <code>wp-config.php</code> file and I couldn&#8217;t modify it.", 'wp-super-cache' ) . "</p>";
-			echo "<p>" . sprintf( __( "Edit <code>%s</code> and add the following line:<br /> <code>define('WP_CACHE', true);</code><br />Otherwise, <strong>WP-Cache will not be executed</strong> by WordPress core. ", 'wp-super-cache' ), $global_config_file ) . "</p></div>";
+			echo '<div class="notice notice-error"><p>' . __( "<strong>Error: WP_CACHE is not enabled</strong> in your <code>wp-config.php</code> file and I couldn&#8217;t modify it.", 'classic-cache' ) . "</p>";
+			echo "<p>" . sprintf( __( "Edit <code>%s</code> and add the following line:<br /> <code>define('WP_CACHE', true);</code><br />Otherwise, <strong>WP-Cache will not be executed</strong> by ClassicPress core. ", 'classic-cache' ), $global_config_file ) . "</p></div>";
 		}
 		return false;
 	}  else {
-		echo "<div class='notice notice-warning'>" . __( '<h4>WP_CACHE constant added to wp-config.php</h4><p>If you continue to see this warning message please see point 5 of the <a href="https://wordpress.org/plugins/wp-super-cache/faq/">Troubleshooting Guide</a>. The WP_CACHE line must be moved up.', 'wp-super-cache' ) . "</p></div>";
+		echo "<div class='notice notice-warning'>" . __( '<h4>WP_CACHE constant added to wp-config.php</h4><p>If you continue to see this warning message please see point 5 of the <a href="https://github.com/Mycobee/classic-cache/blob/classicpress/readme.txt">Troubleshooting Guide</a>. The WP_CACHE line must be moved up.', 'classic-cache' ) . "</p></div>";
 	}
 	return true;
 }
@@ -658,15 +658,15 @@ function wp_cache_disable_plugin( $delete_config_file = true ) {
 			$file_not_deleted[] = WPCACHECONFIGPATH . '/wp-cache-config.php';
 	}
 	if ( ! empty( $file_not_deleted ) ) {
-		$msg = __( "Dear User,\n\nWP Super Cache was removed from your blog or deactivated but some files could\nnot be deleted.\n\n", 'wp-super-cache' );
+		$msg = __( "Dear User,\n\nClassic Cache was removed from your blog or deactivated but some files could\nnot be deleted.\n\n", 'classic-cache' );
 		foreach ( $file_not_deleted as $path ) {
 			$msg .=  "{$path}\n";
 		}
 		$msg .= "\n";
-		$msg .= sprintf( __( "You should delete these files manually.\nYou may need to change the permissions of the files or parent directory.\nYou can read more about this in the Codex at\n%s\n\nThank you.", 'wp-super-cache' ), 'https://codex.wordpress.org/Changing_File_Permissions#About_Chmod' );
+		$msg .= sprintf( __( "You should delete these files manually.\nYou may need to change the permissions of the files or parent directory.\nYou can read more about this in the Codex at\n%s\n\nThank you.", 'classic-cache' ), 'https://codex.wordpress.org/Changing_File_Permissions#About_Chmod' );
 
 		if ( apply_filters( 'wpsc_send_uninstall_errors', 1 ) ) {
-			wp_mail( get_option( 'admin_email' ), __( 'WP Super Cache: could not delete files', 'wp-super-cache' ), $msg );
+			wp_mail( get_option( 'admin_email' ), __( 'Classic Cache: could not delete files', 'classic-cache' ), $msg );
 		}
 	}
 	extract( wpsc_get_htaccess_info() ); // $document_root, $apache_root, $home_path, $home_root, $home_root_lc, $inst_root, $wprules, $scrules, $condition_rules, $rules, $gziprules
@@ -674,7 +674,7 @@ function wp_cache_disable_plugin( $delete_config_file = true ) {
 	if ( $scrules != '' && insert_with_markers( $home_path.'.htaccess', 'WPSuperCache', array() ) ) {
 		$wp_rewrite->flush_rules();
 	} elseif( $scrules != '' ) {
-		wp_mail( get_option( 'admin_email' ), __( 'Supercache Uninstall Problems', 'wp-super-cache' ), sprintf( __( "Dear User,\n\nWP Super Cache was removed from your blog but the mod_rewrite rules\nin your .htaccess were not.\n\nPlease edit the following file and remove the code\nbetween 'BEGIN WPSuperCache' and 'END WPSuperCache'. Please backup the file first!\n\n%s\n\nRegards,\nWP Super Cache Plugin\nhttps://wordpress.org/plugins/wp-super-cache/", 'wp-super-cache' ), ABSPATH . '/.htaccess' ) );
+		wp_mail( get_option( 'admin_email' ), __( 'Supercache Uninstall Problems', 'classic-cache' ), sprintf( __( "Dear User,\n\nClassic Cache was removed from your blog but the mod_rewrite rules\nin your .htaccess were not.\n\nPlease edit the following file and remove the code\nbetween 'BEGIN WPSuperCache' and 'END WPSuperCache'. Please backup the file first!\n\n%s\n\nRegards,\nClassic Cache Plugin\nhttps://github.com/Mycobee/classic-cache", 'classic-cache' ), ABSPATH . '/.htaccess' ) );
 	}
 }
 
